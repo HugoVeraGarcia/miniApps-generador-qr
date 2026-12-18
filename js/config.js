@@ -13,7 +13,7 @@
  */
 
 export const CONFIG = {
-  dominio: 'https://qr.microtools.lat',
+  dominio: 'https://microtools.lat',
   marca: 'microtools',
   correo: 'soporte.microtools.lat@gmail.com',
 

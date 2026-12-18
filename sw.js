@@ -1,6 +1,6 @@
 /* sw.js — generado por build/generar.mjs. La herramienta funciona sin
    conexión; los anuncios, no. */
-const CACHE = 'qr3d-76b7757302';
+const CACHE = 'qr3d-d6b2c5c7e4';
 const PRECACHE = [
   "/",
   "/css/app.css",

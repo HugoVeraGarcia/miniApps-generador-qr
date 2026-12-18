@@ -1,0 +1,179 @@
+{
+  "slug": "por-que-mi-codigo-qr-no-escanea",
+  "titulo": "Por qué tu código QR no escanea: diagnóstico paso a paso",
+  "metaTitulo": "Mi código QR no escanea: 9 causas y cómo arreglarlas",
+  "metaDescripcion": "Si tu QR no se lee, casi siempre es una de nueve causas: poco contraste, falta de margen, demasiados datos, tamaño, brillos, imagen borrosa, logo grande, superficie curva o contenido mal escrito.",
+  "h1": "Por qué tu código QR no escanea: diagnóstico paso a paso",
+  "revisado": "2026-11-13",
+  "entrada": [
+    "Un código QR que no se lee casi nunca está roto. Lo normal es que cumpla el estándar pero que algo en su aspecto o en su contexto impida que la cámara lo distinga: un fondo que le quita contraste, un borde recortado, un reflejo de luz o un tamaño que no corresponde a la distancia desde la que se escanea.",
+    "Esta guía ordena las causas de más a menos frecuentes y explica cómo comprobar cada una. La idea es que puedas diagnosticar tu código en cinco minutos, con tu propio teléfono y sin instalar nada, en lugar de reimprimir a ciegas."
+  ],
+  "secciones": [
+    {
+      "h2": "Primero, descarta lo más simple: ¿el contenido está bien?",
+      "parrafos": [
+        "Antes de culpar al diseño, comprueba que el código dice lo que crees. Escanéalo con la cámara y mira qué propone el teléfono antes de abrir nada. Si el enlace aparece con un error tipográfico, sin https:// o con un espacio al final, el código escanea perfectamente y aun así parece que no funciona.",
+        "Los casos típicos son un enlace copiado a medias, una dirección de WhatsApp con el prefijo del país mal puesto, o una contraseña de WiFi con una letra distinta de mayúscula o minúscula. En todos ellos el QR se lee bien: lo que falla es el dato que contiene. El lector del generador te muestra exactamente qué contiene cualquier código, lo que ayuda a separar un problema de lectura de un problema de contenido."
+      ]
+    },
+    {
+      "h2": "Causa 1: contraste insuficiente",
+      "parrafos": [
+        "Es la causa más frecuente cuando se personalizan colores. Los lectores buscan módulos oscuros sobre un fondo claro, y lo que importa no es el color sino la diferencia de luminosidad entre ambos. Un gris sobre blanco, un amarillo sobre blanco o un azul medio sobre un fondo celeste se ven bien a simple vista y fallan en una cámara con poca luz.",
+        "Una prueba rápida: haz una captura de tu código y pásala a blanco y negro. Si en esa versión cuesta distinguir los cuadros, el lector tendrá el mismo problema. Los colores oscuros (azul marino, verde bosque, vino, negro) sobre blanco o crema funcionan de forma fiable."
+      ],
+      "lista": [
+        "Evita los códigos invertidos, con módulos claros sobre fondo oscuro: muchos lectores antiguos no los reconocen.",
+        "Evita los degradados fuertes y las texturas de fondo, que varían el contraste dentro del mismo código.",
+        "Si el fondo de tu diseño no es blanco, coloca el código sobre un recuadro blanco en lugar de pintarlo directamente."
+      ]
+    },
+    {
+      "h2": "Causa 2: se ha recortado o tapado el margen blanco",
+      "parrafos": [
+        "Alrededor del código tiene que quedar una franja vacía de al menos cuatro módulos de ancho, la llamada zona de silencio. Gracias a ella el lector sabe dónde empieza el código y lo separa del resto de la imagen. Si el QR está pegado al borde de una tarjeta, rodeado por una línea de color o con texto encima del margen, muchos teléfonos no lo detectan.",
+        "Esto pasa sobre todo al maquetar: alguien recorta la imagen para que quepa, o añade un marco ajustado, y el margen desaparece. La solución es siempre la misma, dejar respirar al código. Un buen generador ya incluye el margen en la imagen que descargas; el error suele aparecer después, al insertarla en otro diseño."
+      ]
+    },
+    {
+      "h2": "Causa 3: demasiados datos para el tamaño",
+      "parrafos": [
+        "Cada carácter que añades al contenido obliga al código a tener más módulos, y cada módulo se hace más pequeño si el tamaño total no cambia. Un enlace corto genera un código de 25 o 29 módulos por lado; una tarjeta de contacto completa puede llegar a 57 o más. Si imprimes los dos al mismo tamaño, el segundo tendrá cuadros casi la mitad de pequeños y fallará antes.",
+        "Si tu código se ve muy cargado, tienes dos salidas. Acorta el contenido, por ejemplo con un enlace más breve o quitando campos que nadie necesita en una tarjeta de contacto. O agranda el código en proporción. La tabla siguiente muestra cuántos caracteres admite cada tamaño en modo texto, y cómo baja la capacidad cuanto más corrección de errores pides."
+      ],
+      "tabla": {
+        "titulo": "Caracteres que admite un código QR según su versión y nivel de corrección (modo de bytes)",
+        "cabecera": [
+          "Versión (módulos por lado)",
+          "Nivel L",
+          "Nivel M",
+          "Nivel Q",
+          "Nivel H"
+        ],
+        "filas": [
+          [
+            "1 (21 × 21)",
+            "17",
+            "14",
+            "11",
+            "7"
+          ],
+          [
+            "2 (25 × 25)",
+            "32",
+            "26",
+            "20",
+            "14"
+          ],
+          [
+            "3 (29 × 29)",
+            "53",
+            "42",
+            "32",
+            "24"
+          ],
+          [
+            "4 (33 × 33)",
+            "78",
+            "62",
+            "46",
+            "34"
+          ],
+          [
+            "5 (37 × 37)",
+            "106",
+            "84",
+            "60",
+            "44"
+          ]
+        ]
+      },
+      "despues": [
+        "Un enlace de 60 caracteres cabe en la versión 4 con nivel M, que tiene 33 módulos por lado. Si le pides nivel H para poder poner un logo, necesita la versión 7, de 45 módulos por lado, y el código se vuelve notablemente más denso. Por eso conviene decidir primero cuánta corrección necesitas de verdad."
+      ]
+    },
+    {
+      "h2": "Causa 4: el tamaño no corresponde a la distancia",
+      "parrafos": [
+        "La regla práctica es que el lado del código mida al menos una décima parte de la distancia de lectura. Para una tarjeta que se sostiene a 30 cm bastan 3 cm; para un cartel que se mira desde 3 metros hacen falta 30 cm. Un código perfecto pero pequeño en un cartel grande no lo lee nadie, y la causa nunca es el código sino la distancia.",
+        "Conviene probar también al revés. A muy poca distancia la cámara no enfoca bien un código grande, y el usuario tiene que alejarse hasta que cabe entero en el encuadre. Si tu código se escanea desde lejos pero no de cerca, es normal: aléjalo unos centímetros y verás que lo reconoce."
+      ]
+    },
+    {
+      "h2": "Causa 5: brillos y reflejos",
+      "parrafos": [
+        "Un papel satinado, un plástico laminado, un acrílico o el vidrio de una vitrina reflejan la luz del techo o del flash y borran una parte del código. Para el teléfono, esa zona es simplemente blanca, y si el reflejo cae sobre los módulos de las esquinas, que sirven de guía de posición, la lectura falla por completo.",
+        "La solución está en el acabado, no en el código. Elige un papel mate o un laminado mate, evita colocar el código detrás de un cristal que refleje una ventana, y en una mesa de restaurante prefiere un soporte que quede ligeramente inclinado y no plano bajo una lámpara."
+      ]
+    },
+    {
+      "h2": "Causa 6: imagen borrosa o ampliada",
+      "parrafos": [
+        "Una captura de pantalla de 300 píxeles estirada hasta 10 cm tiene los bordes de cada cuadro difuminados, y el lector ya no sabe si un píxel gris es claro u oscuro. Es el fallo clásico de quien descarga el código en miniatura y lo agranda en un programa de diseño.",
+        "Descarga siempre el código en SVG, que es vectorial y no pierde nitidez a ningún tamaño, o en un PNG con resolución de sobra para el tamaño final. Como referencia, para imprimir a 5 cm a 300 puntos por pulgada necesitas una imagen de unos 600 píxeles de lado como mínimo."
+      ]
+    },
+    {
+      "h2": "Causa 7: logo demasiado grande o nivel de corrección bajo",
+      "parrafos": [
+        "Un logo en el centro tapa módulos que el lector necesita. El estándar compensa esa pérdida con redundancia, pero solo hasta cierto punto: el nivel L recupera aproximadamente un 7 % del código dañado, el M un 15 %, el Q un 25 % y el H un 30 %. Si pones un logo sin subir el nivel, o un logo que ocupa más de una quinta parte del lado, el código deja de ser recuperable.",
+        "Si usas logo, elige nivel H, mantén el logo pequeño y comprueba el resultado escaneándolo con varios teléfonos antes de imprimir."
+      ]
+    },
+    {
+      "h2": "Causa 8: superficies curvas, arrugadas o texturadas",
+      "parrafos": [
+        "Un código pegado en una botella, en una bolsa de tela o en una pared rugosa se deforma, y si la deformación mueve los módulos de sitio el lector pierde la cuadrícula. Funciona mejor un código más grande, menos denso y con nivel de corrección alto, colocado en la parte más plana disponible. En superficies muy irregulares, como tela o madera sin lijar, conviene optar por una etiqueta rígida o un soporte aparte."
+      ]
+    },
+    {
+      "h2": "Causa 9: la cámara o el entorno",
+      "parrafos": [
+        "Menos frecuente, pero real: un teléfono con la lente sucia, una cámara de gama baja que enfoca despacio, un modo de ahorro de energía o una luz muy tenue. Antes de dar un código por defectuoso, pruébalo con dos o tres teléfonos distintos, uno de gama baja y otro con varios años, y en condiciones de luz parecidas a las reales de uso."
+      ]
+    },
+    {
+      "h2": "Una lista de comprobación antes de imprimir",
+      "parrafos": [
+        "Con esta rutina, la mayoría de los problemas aparecen antes de gastar en imprenta:"
+      ],
+      "lista": [
+        "Lee el contenido del código con el lector y confirma que es exactamente lo que quieres.",
+        "Verifica que el contraste se mantiene en una versión en blanco y negro.",
+        "Comprueba que queda un margen libre de cuatro módulos por todos los lados.",
+        "Calcula el tamaño con la regla de una décima parte de la distancia de lectura.",
+        "Descarga en SVG o en PNG de alta resolución.",
+        "Escanea la prueba impresa, no la pantalla, con al menos dos teléfonos distintos.",
+        "Si el código es para un objeto físico en tres dimensiones, repite la prueba con el modelo ya impreso."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "¿Por qué mi QR funciona en un teléfono y en otro no?",
+      "Las cámaras difieren en enfoque, resolución y procesamiento. Un código que solo lee el teléfono más potente está al límite: es demasiado denso para su tamaño, tiene poco contraste o le falta margen. Corrige esas tres cosas y funcionará en todos."
+    ],
+    [
+      "¿Un código QR caduca o se estropea con el tiempo?",
+      "El código en sí no caduca: es solo un dibujo. Lo que cambia es el soporte, porque la tinta se desvanece, el papel se ensucia o se raya. Un código estático que contiene el enlace directo seguirá leyéndose mientras ese enlace exista."
+    ],
+    [
+      "¿Puedo poner un QR sobre una foto?",
+      "Es mejor no hacerlo. Si no hay más remedio, coloca el código sobre un recuadro blanco con margen y no sobre la textura de la foto, que reduce el contraste de forma desigual."
+    ],
+    [
+      "¿Qué nivel de corrección de errores debo usar?",
+      "El nivel M es un buen punto de partida para códigos impresos sin logo. Usa Q o H si el código va a estar expuesto a desgaste o si pones un logo en el centro, aceptando que el código será algo más denso."
+    ],
+    [
+      "Mi QR escanea en pantalla pero no impreso, ¿qué falla?",
+      "Lo más probable es el contraste de la impresión, la resolución de la imagen o el acabado brillante. Imprime una prueba a tamaño real, escanéala con luz natural y compara con la versión de pantalla para saber cuál de los tres factores es."
+    ]
+  ],
+  "herramienta": {
+    "texto": "Genera tu código con su margen incluido y descárgalo en SVG o en PNG de alta resolución; el generador avisa de las causas más comunes de fallo.",
+    "url": "/",
+    "boton": "Abrir el generador"
+  }
+}

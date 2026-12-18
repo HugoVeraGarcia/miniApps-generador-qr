@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR con colores y logo: cómo personalizarlo sin que falle | microtools</title>
+<meta name="description" content="Cómo personalizar un código QR con colores de marca y un logo: pares de color seguros, relación de contraste, tamaño máximo del logo y nivel de corrección de errores.">
+<link rel="canonical" href="https://microtools.lat/guias/contraste-color-y-logo-en-un-codigo-qr/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QR con colores y logo: cómo personalizarlo sin que falle | microtools">
+<meta property="og:description" content="Cómo personalizar un código QR con colores de marca y un logo: pares de color seguros, relación de contraste, tamaño máximo del logo y nivel de corrección de errores.">
+<meta property="og:url" content="https://microtools.lat/guias/contraste-color-y-logo-en-un-codigo-qr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="/css/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Colores, contraste y logo en un código QR sin que deje de escanear","description":"Cómo personalizar un código QR con colores de marca y un logo: pares de color seguros, relación de contraste, tamaño máximo del logo y nivel de corrección de errores.","inLanguage":"es","dateModified":"2026-11-13","mainEntityOfPage":"https://microtools.lat/guias/contraste-color-y-logo-en-un-codigo-qr/","author":{"@type":"Organization","name":"microtools","url":"https://microtools.lat/"},"publisher":{"@type":"Organization","name":"microtools","url":"https://microtools.lat/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo usar colores corporativos en un QR?","acceptedAnswer":{"@type":"Answer","text":"Sí, mientras los módulos sean notablemente más oscuros que el fondo. Si el color corporativo es claro, úsalo en el fondo o en el marco y deja los módulos en una variante oscura."}},{"@type":"Question","name":"¿Un logo grande hace que el QR deje de funcionar?","acceptedAnswer":{"@type":"Answer","text":"Si ocupa más de lo que la corrección de errores puede reconstruir, sí. Mantén el logo en una quinta parte del lado como máximo y usa nivel H."}},{"@type":"Question","name":"¿Qué nivel de corrección debo elegir?","acceptedAnswer":{"@type":"Answer","text":"M o Q para un código sin logo en papel. H si lleva logo o si va a sufrir desgaste. Recuerda que un nivel más alto hace el código más denso."}},{"@type":"Question","name":"¿Un QR con fondo transparente funciona?","acceptedAnswer":{"@type":"Answer","text":"Funciona si el fondo sobre el que se coloca es claro y liso. Sobre una foto o un color oscuro, no. Lo más seguro es dar al código su propio fondo claro."}},{"@type":"Question","name":"¿Cómo compruebo el contraste de mi diseño?","acceptedAnswer":{"@type":"Answer","text":"Convierte la imagen a blanco y negro o a escala de grises. Si distingues bien cada módulo en esa versión, el lector también podrá hacerlo."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://microtools.lat/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://microtools.lat/guias/"},{"@type":"ListItem","position":3,"name":"Colores, contraste y logo en un código QR sin que deje de escanear"}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4794558545797945">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4794558545797945" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="cabecera"><div class="contenedor cabecera__fila">
+  <div class="logo">
+    <a class="logo__marca" href="/" data-pista="Volver a la portada del generador de códigos QR."><span data-marca>microtools</span></a>
+    <span class="logo__sep" aria-hidden="true">/</span>
+    <a class="logo__app" href="/" data-pista="Volver a la portada del generador de códigos QR.">QR</a>
+  </div>
+  <nav class="nav" aria-label="Principal">
+    <a href="/" data-pista="El generador completo: once tipos de contenido, estilos, logo y marco, y la descarga en 3D.">Generador</a>
+    <a href="/qr-whatsapp/" data-pista="Un código que abre un chat contigo con el mensaje ya escrito. La persona solo pulsa enviar.">WhatsApp</a>
+    <a href="/qr-wifi/" data-pista="El código de tu red: quien lo escanea se conecta sin teclear la contraseña.">WiFi</a>
+    <a href="/qr-3d/llavero/" data-pista="Tu código como pieza imprimible en 3D: llavero, imán, placa o tarjeta, en 3MF a dos colores.">3D</a>
+    <a href="/leer-qr/" data-pista="Descifra un código con la cámara o desde una imagen, y te avisa si el enlace tiene pinta de fraude.">Leer un QR</a>
+    <a href="/guias/" data-pista="Guías prácticas: tamaño, contraste, impresión en 3D, seguridad y cómo medir las visitas de un QR.">Guías</a>
+    <a href="/qr-por-lotes/" data-pista="Un CSV entra y un ZIP sale, hasta 500 códigos de una vez. Para numerar mesas o locales.">Por lotes</a>
+  </nav>
+</div></header>
+<main>
+  <div class="contenedor estrecho">
+    <nav class="migas" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/guias/">Guías</a></li><li aria-current="page">Colores, contraste y logo en un código QR sin que deje de escanear</li></ol></nav>
+    <div class="entrada">
+      <h1>Colores, contraste y logo en un código QR sin que deje de escanear</h1>
+      <p>Personalizar un código QR con los colores de tu marca y un logo en el centro es una de las mejoras más habituales, y también la causa más frecuente de códigos que dejan de escanear. No hay nada malo en personalizarlo: el estándar prevé que el código pueda tener daños y colores distintos. Lo que hay que respetar son unos límites muy concretos.</p>
+      <p>Esta guía explica cuáles son: qué combinaciones de color funcionan, cuánto contraste hace falta, qué tamaño puede tener un logo y cómo se relaciona con el nivel de corrección de errores, que es lo que hace posible que un código con logo siga leyéndose.</p>
+      <p class="fecha-guia">Revisado el 13 de noviembre de 2026</p>
+    </div>
+    <div class="ad-slot ad-slot--top" data-slot="top"></div>
+    <article class="articulo">
+    <h2>Qué necesita realmente un lector</h2>
+    <p>Un lector de códigos QR no distingue colores: convierte la imagen a una escala de grises y decide, para cada cuadro, si es claro u oscuro. Lo que importa es la diferencia de luminosidad entre los módulos y el fondo. Dos colores muy distintos para el ojo, como un rojo intenso y un verde intenso, pueden tener casi la misma luminosidad y verse igual en grises.</p>
+    <p>Por eso la regla es sencilla: los módulos deben ser notablemente más oscuros que el fondo. Elegir un azul marino, un verde bosque, un granate o un morado oscuro sobre fondo blanco o crema da un buen resultado y deja espacio para la marca.</p>
+    <h2>Pares de color: qué funciona y qué no</h2>
+    <p>Esta tabla agrupa combinaciones habituales según su fiabilidad. Son orientaciones: comprueba siempre el código real con dos teléfonos.</p>
+    <div class="tabla-envoltura" role="region" aria-label="Fiabilidad de combinaciones de color para un código QR" tabindex="0">
+      <table class="tabla-guia">
+        <caption>Fiabilidad de combinaciones de color para un código QR</caption>
+        <thead><tr><th scope="col">Módulos sobre fondo</th><th scope="col">Fiabilidad</th><th scope="col">Comentario</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Negro sobre blanco</th><td>Máxima</td><td>La referencia: funciona en cualquier lector</td></tr>
+          <tr><th scope="row">Azul marino sobre blanco</th><td>Alta</td><td>Muy buen contraste, aspecto sobrio</td></tr>
+          <tr><th scope="row">Verde oscuro sobre crema</th><td>Alta</td><td>Buena opción para marcas naturales</td></tr>
+          <tr><th scope="row">Granate sobre blanco</th><td>Alta</td><td>Mantén el tono oscuro, no un rojo vivo</td></tr>
+          <tr><th scope="row">Rojo vivo sobre blanco</th><td>Media</td><td>Depende de la luminosidad del rojo</td></tr>
+          <tr><th scope="row">Naranja o amarillo sobre blanco</th><td>Baja</td><td>La luminosidad es demasiado parecida</td></tr>
+          <tr><th scope="row">Gris medio sobre blanco</th><td>Baja</td><td>Falla con poca luz</td></tr>
+          <tr><th scope="row">Blanco sobre negro (invertido)</th><td>Variable</td><td>Algunos lectores no lo reconocen</td></tr>
+          <tr><th scope="row">Cualquier color sobre degradado o foto</th><td>Baja</td><td>El contraste varía dentro del propio código</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Una prueba rápida y objetiva: convierte la imagen de tu código a blanco y negro, o mira la captura con el filtro de escala de grises del teléfono. Si en esa versión se distingue con claridad cada módulo, el lector podrá hacerlo.</p>
+    <h2>El fondo cuenta tanto como los módulos</h2>
+    <p>Un fondo de color suave, como un crema o un gris muy claro, funciona bien. Lo que no funciona es un fondo oscuro con módulos claros, ni un fondo con textura, ni un patrón que cruce el código. Si tu diseño usa un fondo de color o una fotografía, coloca el código dentro de un recuadro blanco, con margen suficiente, y no directamente sobre el diseño.</p>
+    <h2>Cómo funciona la corrección de errores</h2>
+    <p>Un código QR no guarda solo tu dato: guarda también información redundante que permite reconstruirlo si una parte falta o está dañada. Hay cuatro niveles. El L recupera aproximadamente un 7 % del código, el M un 15 %, el Q un 25 % y el H un 30 %.</p>
+    <p>Esa redundancia es lo que permite poner un logo: el logo tapa módulos, y el lector los reconstruye a partir del resto. Pero la redundancia no es gratuita. Un nivel más alto significa más módulos para el mismo contenido, es decir, un código más denso y con cuadros más pequeños a igual tamaño.</p>
+    </article>
+  <aside class="cta-herramienta" aria-label="Herramienta relacionada">
+    <p>Elige los colores y añade tu logo: el generador avisa si el contraste, el logo o el margen pueden impedir que el código se lea.</p>
+    <a class="btn btn--principal" href="/">Personalizar mi código QR</a>
+  </aside>
+    <div class="ad-slot ad-slot--mid" data-slot="mid"></div>
+    <article class="articulo">
+    <h2>Tamaño máximo de un logo</h2>
+    <p>La regla prudente es que el logo no ocupe más de una quinta parte del lado del código, lo que equivale a un 4 % de su superficie. Con nivel H, que tolera hasta un 30 % de daño, hay margen de sobra, pero no conviene acercarse a ese límite: el daño no es solo el logo, también cuentan los reflejos, las arrugas o el desgaste del soporte.</p>
+    <p>El logo no debe cubrir los tres cuadrados grandes de las esquinas, que sirven de referencia de posición, ni la franja de módulos entre ellos. Debe quedar centrado, sobre un fondo claro con un pequeño margen propio, para que se distinga del código.</p>
+    <ul>
+      <li>Con logo: nivel H y logo de hasta una quinta parte del lado.</li>
+      <li>Sin logo y para impresión en papel: nivel M o Q es suficiente.</li>
+      <li>Para un objeto que sufrirá desgaste, como un llavero o una placa exterior: nivel Q o H aunque no lleve logo.</li>
+    </ul>
+    <h2>El coste de subir el nivel de corrección</h2>
+    <p>Un nivel más alto reduce cuántos datos caben en un mismo código. Por ejemplo, un código de versión 3 admite 42 caracteres con nivel M, pero solo 24 con nivel H. Si tu enlace tiene 40 caracteres, con H necesitarías pasar a una versión mayor, con más módulos y cada uno más pequeño.</p>
+    <p>Por eso conviene acortar el enlace antes de añadir un logo. Un enlace corto con nivel H genera un código limpio y grande; un enlace largo con nivel H genera una malla densa que exige mucho más tamaño de impresión.</p>
+    <h2>Marcos, esquinas redondeadas y formas</h2>
+    <p>Los estilos con módulos redondeados, puntos o esquinas curvas son seguros siempre que el contraste se mantenga y los módulos se distingan unos de otros. Los estilos con módulos muy separados o muy pequeños reducen la superficie oscura y empeoran la lectura. Un marco con un texto, como una invitación a escanear, es una buena práctica porque mejora la tasa de uso, siempre que quede fuera del margen blanco y no lo invada.</p>
+    <h2>Lista de comprobación de un QR personalizado</h2>
+    <p>Antes de dar por bueno el diseño, repasa estos puntos:</p>
+    <ul>
+      <li>Módulos mucho más oscuros que el fondo, comprobado en escala de grises.</li>
+      <li>Fondo liso y claro, o recuadro blanco si el diseño tiene color.</li>
+      <li>Margen de cuatro módulos por todos los lados.</li>
+      <li>Si hay logo, nivel H y logo de una quinta parte del lado como máximo.</li>
+      <li>Escaneado con al menos dos teléfonos distintos, en pantalla y en prueba impresa.</li>
+      <li>Contenido lo más corto posible para que los módulos sean grandes.</li>
+    </ul>
+    </article>
+    <section class="faq" aria-labelledby="preguntas">
+      <h2 id="preguntas">Preguntas frecuentes</h2>
+      <details><summary>¿Puedo usar colores corporativos en un QR?</summary><p>Sí, mientras los módulos sean notablemente más oscuros que el fondo. Si el color corporativo es claro, úsalo en el fondo o en el marco y deja los módulos en una variante oscura.</p></details>
+      <details><summary>¿Un logo grande hace que el QR deje de funcionar?</summary><p>Si ocupa más de lo que la corrección de errores puede reconstruir, sí. Mantén el logo en una quinta parte del lado como máximo y usa nivel H.</p></details>
+      <details><summary>¿Qué nivel de corrección debo elegir?</summary><p>M o Q para un código sin logo en papel. H si lleva logo o si va a sufrir desgaste. Recuerda que un nivel más alto hace el código más denso.</p></details>
+      <details><summary>¿Un QR con fondo transparente funciona?</summary><p>Funciona si el fondo sobre el que se coloca es claro y liso. Sobre una foto o un color oscuro, no. Lo más seguro es dar al código su propio fondo claro.</p></details>
+      <details><summary>¿Cómo compruebo el contraste de mi diseño?</summary><p>Convierte la imagen a blanco y negro o a escala de grises. Si distingues bien cada módulo en esa versión, el lector también podrá hacerlo.</p></details>
+    </section>
+  <aside class="cta-herramienta" aria-label="Herramienta relacionada, al final de la guía">
+    <p>Elige los colores y añade tu logo: el generador avisa si el contraste, el logo o el margen pueden impedir que el código se lea.</p>
+    <a class="btn btn--principal" href="/">Personalizar mi código QR</a>
+  </aside>
+    <section class="bloque-guias" aria-labelledby="otras">
+      <h2 id="otras">Otras guías</h2>
+    <ul class="lista-guias">
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/codigo-qr-en-3d-para-imprimir/">Código QR en 3D: cómo imprimir un llavero, una placa o un imán que escanee</a>
+        <p>Cómo imprimir un código QR en 3D para que se lea: tamaño mínimo del módulo, dos colores, boquilla y altura de capa, formatos 3MF y STL, y fallos habituales.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/como-saber-si-un-codigo-qr-es-seguro/">Cómo saber si un código QR es seguro: estafas con QR y cómo evitarlas</a>
+        <p>Cómo reconocer un código QR fraudulento: pegatinas falsas, enlaces que imitan a un banco, señales de alerta antes de abrir y cómo revisar el destino sin entrar.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/imprimir-codigo-qr-en-distintos-materiales/">Cómo imprimir un código QR en papel, vinilo, tela, vidrio y otros materiales</a>
+        <p>Consejos para que un código QR escanee al imprimirlo en papel, vinilo, tela, vidrio, metal y madera: acabado, contraste, tamaño y qué evitar en cada material.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/por-que-mi-codigo-qr-no-escanea/">Por qué tu código QR no escanea: diagnóstico paso a paso</a>
+        <p>Si tu QR no se lee, casi siempre es una de nueve causas: poco contraste, falta de margen, demasiados datos, tamaño, brillos, imagen borrosa, logo grande, superficie curva o contenido mal escrito.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/qr-estatico-o-dinamico/">QR estático o dinámico: diferencias, costes y cuál te conviene</a>
+        <p>Qué es un QR estático y uno dinámico, qué ocurre si dejas de pagar un servicio, cómo medir visitas sin suscripción y en qué casos conviene cada tipo.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/tamano-y-distancia-de-lectura-qr/">Tamaño de un código QR según la distancia: tabla y cálculo</a>
+        <p>Calcula el tamaño de un código QR impreso según la distancia desde la que se escanea: la regla de una décima parte, tamaños para tarjetas, mesas, carteles y vallas, y cómo influye el contenido.</p>
+      </li>
+    </ul>
+    </section>
+    <div class="ad-slot ad-slot--bottom" data-slot="bottom"></div>
+  </div>
+</main>
+<footer class="pie"><div class="contenedor">
+  <div class="pie__enlaces">
+    <a href="/mis-qr/">Mis códigos</a>
+    <a href="/legal/aviso-legal/">Aviso legal</a>
+    <a href="/legal/privacidad/">Política de privacidad</a>
+    <a href="/legal/cookies/">Política de cookies</a>
+  </div>
+  <p>Todos los códigos se generan en tu navegador. Nada de lo que escribes se envía a ningún servidor.</p>
+  <p>&copy; 2026 <span data-marca>microtools</span></p>
+</div></footer>
+<script type="module">
+  import { iniciarPublicidad } from '/js/ads.js';
+  import { aplicarMarca } from '/js/config.js';
+  import { iniciarPistas } from '/js/pistas.js';
+  aplicarMarca();
+  iniciarPistas();
+  iniciarPublicidad();
+</script>
+</body>
+</html>

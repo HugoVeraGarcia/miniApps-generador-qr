@@ -1,0 +1,93 @@
+{
+  "slug": "tamano-y-distancia-de-lectura-qr",
+  "titulo": "Tamaño de un código QR según la distancia: tabla y cálculo",
+  "metaTitulo": "Tamaño de un código QR según la distancia de lectura (con tabla)",
+  "metaDescripcion": "Calcula el tamaño de un código QR impreso según la distancia desde la que se escanea: la regla de una décima parte, tamaños para tarjetas, mesas, carteles y vallas, y cómo influye el contenido.",
+  "h1": "Tamaño de un código QR según la distancia de lectura",
+  "revisado": "2026-11-13",
+  "entrada": [
+    "La pregunta que más se repite al imprimir un código QR es cuánto tiene que medir. No hay una cifra única, porque depende de dos cosas: a qué distancia lo va a escanear la gente y cuánto contenido lleva dentro. Con las dos respuestas, el cálculo es sencillo y se hace en un minuto.",
+    "En esta guía tienes la regla que usan los diseñadores, una tabla de tamaños para los casos más comunes y una forma de comprobar el resultado con tu propio teléfono antes de pagar una imprenta."
+  ],
+  "secciones": [
+    {
+      "h2": "La regla de una décima parte",
+      "parrafos": [
+        "La referencia más extendida es que el lado del código mida al menos la décima parte de la distancia de lectura. Si el código se va a escanear desde un metro, debe medir unos 10 cm; desde tres metros, unos 30 cm; desde cinco, unos 50 cm.",
+        "Es una regla práctica, no una norma. Funciona bien con códigos de densidad media, impresos con buen contraste y escaneados con teléfonos actuales. Cuando el código es muy denso, la distancia es incómoda o la luz es mala, conviene sobrar: usa una octava o una sexta parte en lugar de una décima."
+      ]
+    },
+    {
+      "h2": "Tabla de tamaños por situación",
+      "parrafos": [
+        "Estos tamaños parten de la regla anterior y están pensados para un código de densidad media, es decir, con un enlace corto o de longitud moderada. Son el lado del código sin contar el margen blanco:"
+      ],
+      "tabla": {
+        "titulo": "Tamaño recomendado del lado del código según el soporte y la distancia",
+        "cabecera": ["Soporte", "Distancia de lectura", "Lado mínimo del código"],
+        "filas": [
+          ["Tarjeta de presentación", "20 a 30 cm", "2 a 3 cm"],
+          ["Etiqueta de producto o envase", "20 a 30 cm", "2 a 3 cm"],
+          ["Carta o mesa de restaurante", "30 a 50 cm", "3 a 5 cm"],
+          ["Folleto o flyer", "30 a 50 cm", "3 a 5 cm"],
+          ["Afiche en una pared", "1 a 2 m", "10 a 20 cm"],
+          ["Escaparate o vitrina", "1,5 a 3 m", "15 a 30 cm"],
+          ["Cartel de local visto desde la vereda", "3 a 5 m", "30 a 50 cm"],
+          ["Valla publicitaria", "10 m o más", "Poco recomendable"]
+        ]
+      },
+      "despues": [
+        "Las vallas y carteles de carretera merecen un aviso: un código QR a una distancia de decenas de metros exige un tamaño enorme, y quien conduce no puede detenerse a escanear. Para esos soportes, es mejor una dirección web breve y fácil de recordar que un código."
+      ]
+    },
+    {
+      "h2": "El contenido también cuenta",
+      "parrafos": [
+        "La regla de la décima parte supone un código de unos 29 a 33 módulos por lado, que es el que sale con un enlace de longitud normal. Si el código lleva más información, cada módulo se hace más pequeño a igual tamaño total, y el código resulta más difícil de leer a la misma distancia.",
+        "Una forma de verlo: un código de 33 módulos de lado y 3 cm tiene módulos de unos 0,9 mm. Si el mismo espacio lo ocupa un código de 57 módulos, por ejemplo una tarjeta de contacto completa, cada módulo mide unos 0,5 mm, casi la mitad. Para la misma distancia, ese segundo código necesita aproximadamente el doble de lado. Por eso la tarjeta de contacto en un código QR tiene que ser más grande que un simple enlace, o llevar menos datos."
+      ]
+    },
+    {
+      "h2": "Cómo calcular el tamaño con tus propios datos",
+      "parrafos": [
+        "Si quieres afinar, el cálculo tiene tres pasos:"
+      ],
+      "lista": [
+        "Mide o estima la distancia real desde la que alguien escaneará el código, no la ideal: la mano que sostiene el teléfono suele estar más lejos de lo que parece.",
+        "Divide la distancia entre 10 para tener el lado mínimo del código. Si el contenido es largo o la luz es mala, divide entre 6 u 8.",
+        "Suma el margen blanco: cuatro módulos por cada lado. En un código de 33 módulos, el margen añade 8 módulos al ancho total, un 24 % más."
+      ]
+    },
+    {
+      "h2": "No olvides el margen blanco en el tamaño total",
+      "parrafos": [
+        "El margen es la franja vacía que rodea al código y que permite al lector saber dónde empieza. Debe tener al menos cuatro módulos de ancho por cada lado. En la práctica, el espacio que debes reservar en tu diseño es mayor que el lado del código: para un código de 3 cm de lado y 33 módulos, el módulo mide unos 0,9 mm y el margen son unos 3,6 mm por cada lado, así que el espacio total ronda los 3,7 cm.",
+        "Ese margen no tiene que ser blanco puro en todo su ancho, pero sí debe ser de un color liso y claro, sin texto, bordes ni dibujos. Si lo pierdes al maquetar, es la causa más habitual de un código que se escanea mal."
+      ]
+    },
+    {
+      "h2": "Cuando el espacio no alcanza",
+      "parrafos": [
+        "A veces el diseño solo deja 2 cm y el contenido es largo. Antes de reducir más, hay tres salidas. Acorta el enlace, porque un enlace más breve genera menos módulos y cada uno puede ser mayor. Baja el nivel de corrección de errores de Q o H a M, siempre que el código no lleve logo y no vaya a sufrir desgaste, para ganar capacidad. Y como último recurso, cambia el soporte por otro más grande o apunta a una dirección web más corta."
+      ]
+    },
+    {
+      "h2": "Prueba antes de imprimir en cantidad",
+      "parrafos": [
+        "Imprime una prueba al tamaño real, no una captura de pantalla. Escanéala con dos teléfonos distintos, uno de gama baja y otro con algunos años, a la distancia real de uso y con una luz parecida a la del lugar. Si falla a esa distancia, aumenta el tamaño en un tercio y repite la prueba. Es un ejercicio de cinco minutos que evita reimprimir un cartel de gran formato."
+      ]
+    }
+  ],
+  "faq": [
+    ["¿Cuál es el tamaño mínimo de un código QR impreso?", "Como orientación, unos 2 × 2 cm para un código sencillo escaneado en la mano, con buen contraste y una impresión nítida. Si el contenido es largo, necesitará más."],
+    ["¿Un código QR más grande se lee mejor siempre?", "No siempre. A muy poca distancia, un código demasiado grande no cabe en el encuadre de la cámara y el usuario tiene que alejarse. El tamaño correcto es el que corresponde a la distancia de uso."],
+    ["¿Cuánto debe medir un QR en una tarjeta de presentación?", "Entre 2 y 3 cm de lado, con un margen libre alrededor. Si la tarjeta lleva una tarjeta de contacto completa en el código, sube a 3 cm o más, o reduce los datos."],
+    ["¿Qué resolución necesita la imagen para imprimir?", "La que corresponda a 300 puntos por pulgada al tamaño final. Un código de 5 cm necesita unos 600 píxeles de lado. Lo ideal es descargarlo en SVG, que no pierde calidad al escalar."],
+    ["¿Se puede imprimir un QR muy pequeño en una etiqueta?", "Sí, si el contenido es breve y la impresión es nítida. En etiquetas de 1,5 cm o menos conviene un enlace muy corto, un contraste máximo y una impresora de buena resolución."]
+  ],
+  "herramienta": {
+    "texto": "Genera tu código con un enlace corto y descárgalo en SVG para imprimirlo al tamaño que necesites sin perder nitidez.",
+    "url": "/",
+    "boton": "Abrir el generador"
+  }
+}

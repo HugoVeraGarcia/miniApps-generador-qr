@@ -1,0 +1,164 @@
+{
+  "slug": "contraste-color-y-logo-en-un-codigo-qr",
+  "titulo": "Colores, contraste y logo en un código QR sin que deje de escanear",
+  "metaTitulo": "QR con colores y logo: cómo personalizarlo sin que falle",
+  "metaDescripcion": "Cómo personalizar un código QR con colores de marca y un logo: pares de color seguros, relación de contraste, tamaño máximo del logo y nivel de corrección de errores.",
+  "h1": "Colores, contraste y logo en un código QR sin que deje de escanear",
+  "revisado": "2026-11-13",
+  "entrada": [
+    "Personalizar un código QR con los colores de tu marca y un logo en el centro es una de las mejoras más habituales, y también la causa más frecuente de códigos que dejan de escanear. No hay nada malo en personalizarlo: el estándar prevé que el código pueda tener daños y colores distintos. Lo que hay que respetar son unos límites muy concretos.",
+    "Esta guía explica cuáles son: qué combinaciones de color funcionan, cuánto contraste hace falta, qué tamaño puede tener un logo y cómo se relaciona con el nivel de corrección de errores, que es lo que hace posible que un código con logo siga leyéndose."
+  ],
+  "secciones": [
+    {
+      "h2": "Qué necesita realmente un lector",
+      "parrafos": [
+        "Un lector de códigos QR no distingue colores: convierte la imagen a una escala de grises y decide, para cada cuadro, si es claro u oscuro. Lo que importa es la diferencia de luminosidad entre los módulos y el fondo. Dos colores muy distintos para el ojo, como un rojo intenso y un verde intenso, pueden tener casi la misma luminosidad y verse igual en grises.",
+        "Por eso la regla es sencilla: los módulos deben ser notablemente más oscuros que el fondo. Elegir un azul marino, un verde bosque, un granate o un morado oscuro sobre fondo blanco o crema da un buen resultado y deja espacio para la marca."
+      ]
+    },
+    {
+      "h2": "Pares de color: qué funciona y qué no",
+      "parrafos": [
+        "Esta tabla agrupa combinaciones habituales según su fiabilidad. Son orientaciones: comprueba siempre el código real con dos teléfonos."
+      ],
+      "tabla": {
+        "titulo": "Fiabilidad de combinaciones de color para un código QR",
+        "cabecera": [
+          "Módulos sobre fondo",
+          "Fiabilidad",
+          "Comentario"
+        ],
+        "filas": [
+          [
+            "Negro sobre blanco",
+            "Máxima",
+            "La referencia: funciona en cualquier lector"
+          ],
+          [
+            "Azul marino sobre blanco",
+            "Alta",
+            "Muy buen contraste, aspecto sobrio"
+          ],
+          [
+            "Verde oscuro sobre crema",
+            "Alta",
+            "Buena opción para marcas naturales"
+          ],
+          [
+            "Granate sobre blanco",
+            "Alta",
+            "Mantén el tono oscuro, no un rojo vivo"
+          ],
+          [
+            "Rojo vivo sobre blanco",
+            "Media",
+            "Depende de la luminosidad del rojo"
+          ],
+          [
+            "Naranja o amarillo sobre blanco",
+            "Baja",
+            "La luminosidad es demasiado parecida"
+          ],
+          [
+            "Gris medio sobre blanco",
+            "Baja",
+            "Falla con poca luz"
+          ],
+          [
+            "Blanco sobre negro (invertido)",
+            "Variable",
+            "Algunos lectores no lo reconocen"
+          ],
+          [
+            "Cualquier color sobre degradado o foto",
+            "Baja",
+            "El contraste varía dentro del propio código"
+          ]
+        ]
+      },
+      "despues": [
+        "Una prueba rápida y objetiva: convierte la imagen de tu código a blanco y negro, o mira la captura con el filtro de escala de grises del teléfono. Si en esa versión se distingue con claridad cada módulo, el lector podrá hacerlo."
+      ]
+    },
+    {
+      "h2": "El fondo cuenta tanto como los módulos",
+      "parrafos": [
+        "Un fondo de color suave, como un crema o un gris muy claro, funciona bien. Lo que no funciona es un fondo oscuro con módulos claros, ni un fondo con textura, ni un patrón que cruce el código. Si tu diseño usa un fondo de color o una fotografía, coloca el código dentro de un recuadro blanco, con margen suficiente, y no directamente sobre el diseño."
+      ]
+    },
+    {
+      "h2": "Cómo funciona la corrección de errores",
+      "parrafos": [
+        "Un código QR no guarda solo tu dato: guarda también información redundante que permite reconstruirlo si una parte falta o está dañada. Hay cuatro niveles. El L recupera aproximadamente un 7 % del código, el M un 15 %, el Q un 25 % y el H un 30 %.",
+        "Esa redundancia es lo que permite poner un logo: el logo tapa módulos, y el lector los reconstruye a partir del resto. Pero la redundancia no es gratuita. Un nivel más alto significa más módulos para el mismo contenido, es decir, un código más denso y con cuadros más pequeños a igual tamaño."
+      ]
+    },
+    {
+      "h2": "Tamaño máximo de un logo",
+      "parrafos": [
+        "La regla prudente es que el logo no ocupe más de una quinta parte del lado del código, lo que equivale a un 4 % de su superficie. Con nivel H, que tolera hasta un 30 % de daño, hay margen de sobra, pero no conviene acercarse a ese límite: el daño no es solo el logo, también cuentan los reflejos, las arrugas o el desgaste del soporte.",
+        "El logo no debe cubrir los tres cuadrados grandes de las esquinas, que sirven de referencia de posición, ni la franja de módulos entre ellos. Debe quedar centrado, sobre un fondo claro con un pequeño margen propio, para que se distinga del código."
+      ],
+      "lista": [
+        "Con logo: nivel H y logo de hasta una quinta parte del lado.",
+        "Sin logo y para impresión en papel: nivel M o Q es suficiente.",
+        "Para un objeto que sufrirá desgaste, como un llavero o una placa exterior: nivel Q o H aunque no lleve logo."
+      ]
+    },
+    {
+      "h2": "El coste de subir el nivel de corrección",
+      "parrafos": [
+        "Un nivel más alto reduce cuántos datos caben en un mismo código. Por ejemplo, un código de versión 3 admite 42 caracteres con nivel M, pero solo 24 con nivel H. Si tu enlace tiene 40 caracteres, con H necesitarías pasar a una versión mayor, con más módulos y cada uno más pequeño.",
+        "Por eso conviene acortar el enlace antes de añadir un logo. Un enlace corto con nivel H genera un código limpio y grande; un enlace largo con nivel H genera una malla densa que exige mucho más tamaño de impresión."
+      ]
+    },
+    {
+      "h2": "Marcos, esquinas redondeadas y formas",
+      "parrafos": [
+        "Los estilos con módulos redondeados, puntos o esquinas curvas son seguros siempre que el contraste se mantenga y los módulos se distingan unos de otros. Los estilos con módulos muy separados o muy pequeños reducen la superficie oscura y empeoran la lectura. Un marco con un texto, como una invitación a escanear, es una buena práctica porque mejora la tasa de uso, siempre que quede fuera del margen blanco y no lo invada."
+      ]
+    },
+    {
+      "h2": "Lista de comprobación de un QR personalizado",
+      "parrafos": [
+        "Antes de dar por bueno el diseño, repasa estos puntos:"
+      ],
+      "lista": [
+        "Módulos mucho más oscuros que el fondo, comprobado en escala de grises.",
+        "Fondo liso y claro, o recuadro blanco si el diseño tiene color.",
+        "Margen de cuatro módulos por todos los lados.",
+        "Si hay logo, nivel H y logo de una quinta parte del lado como máximo.",
+        "Escaneado con al menos dos teléfonos distintos, en pantalla y en prueba impresa.",
+        "Contenido lo más corto posible para que los módulos sean grandes."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "¿Puedo usar colores corporativos en un QR?",
+      "Sí, mientras los módulos sean notablemente más oscuros que el fondo. Si el color corporativo es claro, úsalo en el fondo o en el marco y deja los módulos en una variante oscura."
+    ],
+    [
+      "¿Un logo grande hace que el QR deje de funcionar?",
+      "Si ocupa más de lo que la corrección de errores puede reconstruir, sí. Mantén el logo en una quinta parte del lado como máximo y usa nivel H."
+    ],
+    [
+      "¿Qué nivel de corrección debo elegir?",
+      "M o Q para un código sin logo en papel. H si lleva logo o si va a sufrir desgaste. Recuerda que un nivel más alto hace el código más denso."
+    ],
+    [
+      "¿Un QR con fondo transparente funciona?",
+      "Funciona si el fondo sobre el que se coloca es claro y liso. Sobre una foto o un color oscuro, no. Lo más seguro es dar al código su propio fondo claro."
+    ],
+    [
+      "¿Cómo compruebo el contraste de mi diseño?",
+      "Convierte la imagen a blanco y negro o a escala de grises. Si distingues bien cada módulo en esa versión, el lector también podrá hacerlo."
+    ]
+  ],
+  "herramienta": {
+    "texto": "Elige los colores y añade tu logo: el generador avisa si el contraste, el logo o el margen pueden impedir que el código se lea.",
+    "url": "/",
+    "boton": "Personalizar mi código QR"
+  }
+}

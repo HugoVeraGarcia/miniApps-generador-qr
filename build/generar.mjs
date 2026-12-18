@@ -15,6 +15,13 @@ import { createHash } from 'node:crypto';
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const datos = JSON.parse(readFileSync(join(RAIZ, 'data', 'landings.json'), 'utf8'));
 
+/* Las guías viven una por archivo en data/guias/: así se editan y se revisan
+   por separado. El orden de la lista es el orden alfabético del nombre. */
+const guias = readdirSync(join(RAIZ, 'data', 'guias')).filter((f) => f.endsWith('.json')).sort()
+  .map((f) => JSON.parse(readFileSync(join(RAIZ, 'data', 'guias', f), 'utf8')));
+const FECHA_ISO = new Date().toISOString().slice(0, 10);
+const FECHA_LARGA = new Date(FECHA_ISO + 'T12:00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
+
 /* El dominio y la marca viven en js/config.js: se leen de ahí para no
    duplicarlos, porque son lo único que cambia al pasar a producción. */
 const configJs = readFileSync(join(RAIZ, 'js', 'config.js'), 'utf8');
@@ -23,10 +30,6 @@ const DOMINIO = leerConfig('dominio').replace(/\/$/, '');
 const MARCA = leerConfig('marca') || datos.sitio.autor;
 const CLIENTE = leerConfig('cliente');
 
-/* El sitio raiz del portafolio. Esta herramienta es una de varias, y desde
-   aqui se tiene que poder volver al indice: la marca de la cabecera lleva
-   alli y el nombre de la app lleva a la portada de esta herramienta. */
-const HUB = 'https://microtools.lat/';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const abs = (ruta) => (DOMINIO ? DOMINIO + ruta : ruta);
@@ -88,6 +91,8 @@ const NAV = [
   ['/leer-qr/', 'Leer un QR',
    'Descifra un código con la cámara o desde una imagen, y te avisa si el enlace tiene pinta de fraude.',
    true],
+  ['/guias/', 'Guías',
+   'Guías prácticas: tamaño, contraste, impresión en 3D, seguridad y cómo medir las visitas de un QR.'],
   ['/qr-por-lotes/', 'Por lotes',
    'Un CSV entra y un ZIP sale, hasta 500 códigos de una vez. Para numerar mesas o locales.'],
 ];
@@ -95,7 +100,7 @@ const NAV = [
 function cabecera(rutaActual) {
   return `<header class="cabecera"><div class="contenedor cabecera__fila">
   <div class="logo">
-    <a class="logo__marca" href="${HUB}" data-pista="Ir a microtools, el sitio donde están todas las herramientas."><span data-marca>${esc(MARCA)}</span></a>
+    <a class="logo__marca" href="/" data-pista="Volver a la portada del generador de códigos QR."><span data-marca>${esc(MARCA)}</span></a>
     <span class="logo__sep" aria-hidden="true">/</span>
     <a class="logo__app" href="/" data-pista="Volver a la portada del generador de códigos QR.">QR</a>
   </div>
@@ -116,6 +121,7 @@ const ICONOS_ACCESO = {
   '/qr-wifi/': '<path d="M2.5 8.5a15 15 0 0 1 19 0M5.5 12a10.5 10.5 0 0 1 13 0M8.5 15.5a6 6 0 0 1 7 0"/><path d="M12 19.5h0"/>',
   '/qr-3d/llavero/': '<path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7Z"/><path d="M3.5 7 12 11.6 20.5 7M12 11.6v9.6"/>',
   '/leer-qr/': '<path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M3.5 12h17"/>',
+  '/guias/': '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5v-15ZM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5v-15Z"/>',
   '/qr-por-lotes/': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/>',
 };
 
@@ -142,7 +148,6 @@ function accesos(rutaActual) {
 function pie() {
   return `<footer class="pie"><div class="contenedor">
   <div class="pie__enlaces">
-    <a href="${HUB}" rel="noopener">Más herramientas</a>
     <a href="/mis-qr/">Mis códigos</a>
     ${datos.legales.map((l) => `<a href="${l.ruta}">${esc(l.titulo)}</a>`).join('\n    ')}
   </div>
@@ -448,6 +453,155 @@ ${pie()}
 `;
 }
 
+/* ---------- guías ---------- */
+
+function listaGuias(lista) {
+  return `    <ul class="lista-guias">
+${lista.map((g) => `      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/${g.slug}/">${esc(g.titulo)}</a>
+        <p>${esc(g.metaDescripcion)}</p>
+      </li>`).join('\n')}
+    </ul>`;
+}
+
+function migas(items) {
+  const html = '<nav class="migas" aria-label="Ruta"><ol>' + items.map(([r, t]) => r
+    ? `<li><a href="${r}">${esc(t)}</a></li>` : `<li aria-current="page">${esc(t)}</li>`).join('') + '</ol></nav>';
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: items.map(([r, t], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(r ? { item: abs(r) } : {}) })),
+  };
+  return [html, ld];
+}
+
+function documentoGuia({ ruta, titulo, descripcion, cuerpo, ld = [], tipo = 'website' }) {
+  return `<!doctype html>
+<html lang="${datos.sitio.idioma}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(descripcion)}">
+${DOMINIO ? `<link rel="canonical" href="${abs(ruta)}">` : ''}
+<meta property="og:type" content="${tipo}">
+<meta property="og:title" content="${esc(titulo)}">
+<meta property="og:description" content="${esc(descripcion)}">
+${DOMINIO ? `<meta property="og:url" content="${abs(ruta)}">` : ''}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="/css/app.css">
+${ld.map((b) => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join('\n')}
+${etiquetasAdSense()}
+</head>
+<body>
+${cabecera(ruta)}
+<main>
+  <div class="contenedor estrecho">
+${cuerpo}
+  </div>
+</main>
+${pie()}
+<script type="module">
+  import { iniciarPublicidad } from '/js/ads.js';
+  import { aplicarMarca } from '/js/config.js';
+  import { iniciarPistas } from '/js/pistas.js';
+  aplicarMarca();
+  iniciarPistas();
+  iniciarPublicidad();
+</script>
+</body>
+</html>
+`;
+}
+
+function seccionGuia(sec) {
+  let h = `    <h2>${esc(sec.h2)}</h2>\n` + sec.parrafos.map((p) => `    <p>${esc(p)}</p>`).join('\n');
+  if (sec.lista) h += `\n    <ul>\n${sec.lista.map((li) => `      <li>${esc(li)}</li>`).join('\n')}\n    </ul>`;
+  if (sec.tabla) {
+    const t = sec.tabla;
+    h += `\n    <div class="tabla-envoltura" role="region" aria-label="${esc(t.titulo)}" tabindex="0">
+      <table class="tabla-guia">
+        <caption>${esc(t.titulo)}</caption>
+        <thead><tr>${t.cabecera.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>
+${t.filas.map((f) => `          <tr>${f.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('\n')}
+        </tbody>
+      </table>
+    </div>`;
+  }
+  if (sec.despues) h += '\n' + sec.despues.map((p) => `    <p>${esc(p)}</p>`).join('\n');
+  return h;
+}
+
+function cajaHerramienta(t, etiqueta) {
+  return `  <aside class="cta-herramienta" aria-label="${esc(etiqueta)}">
+    <p>${esc(t.texto)}</p>
+    <a class="btn btn--principal" href="${t.url}">${esc(t.boton)}</a>
+  </aside>`;
+}
+
+function paginaGuia(g) {
+  const ruta = `/guias/${g.slug}/`;
+  const [htmlMigas, ldMigas] = migas([['/', 'Inicio'], ['/guias/', 'Guías'], [null, g.titulo]]);
+  const mitad = Math.ceil(g.secciones.length / 2);
+  const otras = guias.filter((o) => o.slug !== g.slug);
+  const palabras = JSON.stringify([g.entrada, g.secciones, g.faq]).replace(/[\[\]{}",:]/g, ' ').split(/\s+/).filter(Boolean).length;
+  if (palabras < 1100) avisos.push(`/guias/${g.slug}/: ${palabras} palabras; el mínimo previsto son 1.100.`);
+  const ldArticulo = {
+    '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.metaDescripcion,
+    inLanguage: datos.sitio.idioma, dateModified: g.revisado || FECHA_ISO, mainEntityOfPage: abs(ruta),
+    author: { '@type': 'Organization', name: MARCA, url: abs('/') },
+    publisher: { '@type': 'Organization', name: MARCA, url: abs('/') },
+  };
+  const ldFaq = {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: g.faq.map(([p, r]) => ({ '@type': 'Question', name: p, acceptedAnswer: { '@type': 'Answer', text: r } })),
+  };
+  const fecha = g.revisado ? new Date(g.revisado + 'T12:00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }) : FECHA_LARGA;
+  const cuerpo = `    ${htmlMigas}
+    <div class="entrada">
+      <h1>${esc(g.h1)}</h1>
+      ${g.entrada.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
+      <p class="fecha-guia">Revisado el ${fecha}</p>
+    </div>
+    ${huecoAnuncio('top')}
+    <article class="articulo">
+${g.secciones.slice(0, mitad).map(seccionGuia).join('\n')}
+    </article>
+${cajaHerramienta(g.herramienta, 'Herramienta relacionada')}
+    ${huecoAnuncio('mid')}
+    <article class="articulo">
+${g.secciones.slice(mitad).map(seccionGuia).join('\n')}
+    </article>
+    <section class="faq" aria-labelledby="preguntas">
+      <h2 id="preguntas">Preguntas frecuentes</h2>
+${g.faq.map(([p, r]) => `      <details><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join('\n')}
+    </section>
+${cajaHerramienta(g.herramienta, 'Herramienta relacionada, al final de la guía')}
+    <section class="bloque-guias" aria-labelledby="otras">
+      <h2 id="otras">Otras guías</h2>
+${listaGuias(otras)}
+    </section>
+    ${huecoAnuncio('bottom')}`;
+  return documentoGuia({ ruta, titulo: `${g.metaTitulo} | ${MARCA}`, descripcion: g.metaDescripcion, cuerpo, ld: [ldArticulo, ldFaq, ldMigas], tipo: 'article' });
+}
+
+function paginaGuias() {
+  const [htmlMigas, ldMigas] = migas([['/', 'Inicio'], [null, 'Guías']]);
+  const cuerpo = `    ${htmlMigas}
+    <div class="entrada">
+      <h1>Guías de códigos QR</h1>
+      <p>Explicaciones prácticas para que tus códigos QR se lean a la primera: qué tamaño y qué contraste usar, cómo elegir entre un código estático y uno dinámico, cómo imprimirlos en distintos materiales y en 3D, cómo medir cuánta gente los escanea y cómo reconocer uno fraudulento.</p>
+      <p>Cada guía termina con la herramienta del generador que aplica lo explicado.</p>
+    </div>
+${listaGuias(guias)}
+    ${huecoAnuncio('bottom')}`;
+  return documentoGuia({ ruta: '/guias/', titulo: `Guías de códigos QR: tamaño, impresión, 3D y seguridad | ${MARCA}`,
+    descripcion: 'Guías prácticas sobre códigos QR: tamaño y distancia de lectura, contraste, impresión en distintos materiales, impresión 3D, medición de visitas y seguridad.',
+    cuerpo, ld: [ldMigas] });
+}
+
 /* ---------- páginas legales ---------- */
 
 const TEXTOS_LEGALES = {
@@ -543,6 +697,8 @@ function sitemap() {
   // es lo que de verdad son.
   const urls = [
     ...paginas.map((l) => entrada(l.ruta, l.ruta === '/' ? '1.0' : '0.8', 'monthly')),
+    entrada('/guias/', '0.7', 'monthly'),
+    ...guias.map((g) => entrada(`/guias/${g.slug}/`, '0.7', 'monthly')),
     ...datos.legales.map((l) => entrada(l.ruta, '0.3', 'yearly')),
   ].join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -693,8 +849,11 @@ const escritos = [];
 for (const l of datos.landings) escritos.push(escribir(l.archivo, paginaLanding(l)));
 for (const h of datos.herramientas) escritos.push(escribir(h.archivo, paginaHerramienta(h)));
 for (const l of datos.legales) escritos.push(escribir(l.archivo, paginaLegal(l)));
+escritos.push(escribir('guias/index.html', paginaGuias()));
+for (const g of guias) escritos.push(escribir(`guias/${g.slug}/index.html`, paginaGuia(g)));
 escritos.push(escribir('sitemap.xml', sitemap()));
 escritos.push(escribir('robots.txt', robots()));
+if (CLIENTE) escritos.push(escribir('ads.txt', `google.com, ${CLIENTE.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`));
 escritos.push(escribir('manifest.webmanifest', manifest()));
 escritos.push(escribir('sw.js', serviceWorker()));
 escritos.push(escribir('favicon.svg', favicon()));

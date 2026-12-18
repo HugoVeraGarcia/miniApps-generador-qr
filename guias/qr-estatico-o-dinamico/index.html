@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR estático o dinámico: diferencias, costes y cuál elegir | microtools</title>
+<meta name="description" content="Qué es un QR estático y uno dinámico, qué ocurre si dejas de pagar un servicio, cómo medir visitas sin suscripción y en qué casos conviene cada tipo.">
+<link rel="canonical" href="https://microtools.lat/guias/qr-estatico-o-dinamico/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QR estático o dinámico: diferencias, costes y cuál elegir | microtools">
+<meta property="og:description" content="Qué es un QR estático y uno dinámico, qué ocurre si dejas de pagar un servicio, cómo medir visitas sin suscripción y en qué casos conviene cada tipo.">
+<meta property="og:url" content="https://microtools.lat/guias/qr-estatico-o-dinamico/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="/css/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"QR estático o dinámico: diferencias, costes y cuál te conviene","description":"Qué es un QR estático y uno dinámico, qué ocurre si dejas de pagar un servicio, cómo medir visitas sin suscripción y en qué casos conviene cada tipo.","inLanguage":"es","dateModified":"2026-11-13","mainEntityOfPage":"https://microtools.lat/guias/qr-estatico-o-dinamico/","author":{"@type":"Organization","name":"microtools","url":"https://microtools.lat/"},"publisher":{"@type":"Organization","name":"microtools","url":"https://microtools.lat/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Un QR estático puede dejar de funcionar?","acceptedAnswer":{"@type":"Answer","text":"El código en sí no. Dejará de ser útil solo si desaparece el destino al que apunta, por ejemplo una página que se elimina o un dominio que caduca. Por eso conviene apuntar a un dominio que controles."}},{"@type":"Question","name":"¿Puedo cambiar el destino de un código estático?","acceptedAnswer":{"@type":"Answer","text":"No. El destino está dentro del dibujo. Si necesitas cambiarlo, tendrás que generar y reimprimir un código nuevo. Una forma de evitarlo es apuntar a una página tuya que luego puedas redirigir donde quieras."}},{"@type":"Question","name":"¿Cómo puedo saber cuántas personas escanean un QR estático?","acceptedAnswer":{"@type":"Answer","text":"Añadiendo parámetros de seguimiento al enlace y mirando las visitas en tu herramienta de analítica. No cuenta los escaneos en sí, pero sí las visitas que llegan desde cada código."}},{"@type":"Question","name":"¿Los QR dinámicos son más seguros?","acceptedAnswer":{"@type":"Answer","text":"No necesariamente. Añaden un intermediario que ve cada escaneo y que podría redirigir el código a un destino distinto del que tú elegiste. La seguridad depende del proveedor."}},{"@type":"Question","name":"¿Un QR dinámico es más fácil de leer?","acceptedAnswer":{"@type":"Answer","text":"A veces. Como el enlace corto del proveedor es breve, el código resultante tiene menos módulos y escanea mejor en tamaños pequeños. Pero un enlace propio y breve consigue lo mismo."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://microtools.lat/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://microtools.lat/guias/"},{"@type":"ListItem","position":3,"name":"QR estático o dinámico: diferencias, costes y cuál te conviene"}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4794558545797945">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4794558545797945" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="cabecera"><div class="contenedor cabecera__fila">
+  <div class="logo">
+    <a class="logo__marca" href="/" data-pista="Volver a la portada del generador de códigos QR."><span data-marca>microtools</span></a>
+    <span class="logo__sep" aria-hidden="true">/</span>
+    <a class="logo__app" href="/" data-pista="Volver a la portada del generador de códigos QR.">QR</a>
+  </div>
+  <nav class="nav" aria-label="Principal">
+    <a href="/" data-pista="El generador completo: once tipos de contenido, estilos, logo y marco, y la descarga en 3D.">Generador</a>
+    <a href="/qr-whatsapp/" data-pista="Un código que abre un chat contigo con el mensaje ya escrito. La persona solo pulsa enviar.">WhatsApp</a>
+    <a href="/qr-wifi/" data-pista="El código de tu red: quien lo escanea se conecta sin teclear la contraseña.">WiFi</a>
+    <a href="/qr-3d/llavero/" data-pista="Tu código como pieza imprimible en 3D: llavero, imán, placa o tarjeta, en 3MF a dos colores.">3D</a>
+    <a href="/leer-qr/" data-pista="Descifra un código con la cámara o desde una imagen, y te avisa si el enlace tiene pinta de fraude.">Leer un QR</a>
+    <a href="/guias/" data-pista="Guías prácticas: tamaño, contraste, impresión en 3D, seguridad y cómo medir las visitas de un QR.">Guías</a>
+    <a href="/qr-por-lotes/" data-pista="Un CSV entra y un ZIP sale, hasta 500 códigos de una vez. Para numerar mesas o locales.">Por lotes</a>
+  </nav>
+</div></header>
+<main>
+  <div class="contenedor estrecho">
+    <nav class="migas" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/guias/">Guías</a></li><li aria-current="page">QR estático o dinámico: diferencias, costes y cuál te conviene</li></ol></nav>
+    <div class="entrada">
+      <h1>QR estático o dinámico: diferencias, costes y cuál te conviene</h1>
+      <p>Cuando buscas un generador de QR aparece enseguida la pregunta: ¿quieres un código estático o dinámico? La respuesta cambia lo que pagas, lo que puedes modificar después de imprimir y, sobre todo, lo que ocurre con tus carteles dentro de un año.</p>
+      <p>Esta guía explica qué es cada uno sin tecnicismos, qué riesgos tiene el dinámico que no suelen mencionar quienes lo venden, y una alternativa para medir cuánta gente escanea tu código sin depender de un servicio de suscripción.</p>
+      <p class="fecha-guia">Revisado el 13 de noviembre de 2026</p>
+    </div>
+    <div class="ad-slot ad-slot--top" data-slot="top"></div>
+    <article class="articulo">
+    <h2>Qué es un código QR estático</h2>
+    <p>Un QR estático lleva dentro el dato tal cual: el enlace, el texto, la contraseña del WiFi o la tarjeta de contacto. No hay intermediarios. Cuando el teléfono lo escanea lee directamente ese dato y actúa sobre él.</p>
+    <p>Eso tiene tres consecuencias. No caduca, porque no depende de ningún servicio. No se puede cambiar: el contenido queda fijado en el dibujo, y si quieres otro hay que imprimir otro código. Y es gratuito por naturaleza, porque generarlo no requiere ninguna infraestructura continua.</p>
+    <h2>Qué es un código QR dinámico</h2>
+    <p>Un QR dinámico no lleva tu enlace sino un enlace corto que pertenece al proveedor del servicio. Al escanearlo, el teléfono va primero a los servidores del proveedor, y estos lo redirigen a tu destino real. Ese paso intermedio es lo que permite dos cosas: cambiar el destino sin tocar el código impreso y contar cuántas personas lo escanearon.</p>
+    <p>También es lo que lo hace frágil. El código dinámico solo funciona mientras ese proveedor mantenga el enlace corto en marcha. Como el proveedor suele cobrar una suscripción por mantenerlo, el vínculo entre tu código impreso y tu dinero es directo.</p>
+    <h2>Comparación rápida</h2>
+    <p>La tabla resume las diferencias que importan al decidir:</p>
+    <div class="tabla-envoltura" role="region" aria-label="Diferencias entre un QR estático y uno dinámico" tabindex="0">
+      <table class="tabla-guia">
+        <caption>Diferencias entre un QR estático y uno dinámico</caption>
+        <thead><tr><th scope="col">Aspecto</th><th scope="col">Estático</th><th scope="col">Dinámico</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Qué contiene el código</th><td>El dato final</td><td>Un enlace corto del proveedor</td></tr>
+          <tr><th scope="row">Cambiar el destino después de imprimir</th><td>No</td><td>Sí</td></tr>
+          <tr><th scope="row">Estadísticas de escaneos</th><td>No incluidas</td><td>Sí, del proveedor</td></tr>
+          <tr><th scope="row">Coste habitual</th><td>Gratis</td><td>Suscripción periódica</td></tr>
+          <tr><th scope="row">Si el servicio desaparece o dejas de pagar</th><td>Sigue funcionando</td><td>Deja de funcionar o muestra un aviso</td></tr>
+          <tr><th scope="row">Densidad del código</th><td>Depende del dato</td><td>Menor: el enlace corto es breve</td></tr>
+          <tr><th scope="row">Privacidad de quien escanea</th><td>Va directo al destino</td><td>Pasa por un tercero que lo registra</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>El riesgo que casi nadie cuenta del dinámico</h2>
+    <p>Imagina que imprimes mil carteles, o grabas un código en cien llaveros de regalo, con un QR dinámico de prueba gratuita. Pasado el periodo de prueba, el proveedor desactiva el enlace o exige una suscripción para mantenerlo. El código impreso no cambia, pero ya no lleva a ninguna parte, y para arreglarlo tienes que pagar o reimprimir todo.</p>
+    <p>No es una hipótesis: es el modelo de negocio habitual de muchos servicios de este tipo. Por eso, cuando el código va a quedar fijo en un soporte físico duradero, como una placa, un llavero, un vinilo o una impresión en 3D, un código estático es la opción de menor riesgo.</p>
+    <h2>Cuándo conviene cada uno</h2>
+    <p>El código estático es la elección correcta en la mayoría de los casos cotidianos:</p>
+    <ul>
+      <li>Enlace a tu web, tu perfil de Instagram o tu página de reseñas, que no van a cambiar de dirección.</li>
+      <li>Contraseña del WiFi, que no depende de ningún servicio externo.</li>
+      <li>Tarjeta de contacto o ubicación, que no cambian a menudo.</li>
+      <li>Cualquier objeto físico duradero donde el código se imprime una vez: llaveros, placas, imanes.</li>
+    </ul>
+    </article>
+  <aside class="cta-herramienta" aria-label="Herramienta relacionada">
+    <p>Crea un código estático que no caduca, con el enlace que quieras y sin intermediarios.</p>
+    <a class="btn btn--principal" href="/">Crear un código QR</a>
+  </aside>
+    <div class="ad-slot ad-slot--mid" data-slot="mid"></div>
+    <article class="articulo">
+    <h2>Cuándo sí tiene sentido un dinámico</h2>
+    <p>El dinámico se justifica cuando necesitas cambiar el destino con el código ya impreso. Un ejemplo claro es una campaña con cartelería de gran formato donde la oferta cambia cada mes y reimprimir resulta caro. Otro es un evento que quiere redirigir a una página distinta según la fecha.</p>
+    <p>Si vas por ese camino, hazlo con cuidado: elige un proveedor que conozcas, entiende qué pasa si dejas de pagar, y no uses el plan gratuito para algo que vas a imprimir en cantidad.</p>
+    <h2>Medir escaneos sin suscripción: el truco de los parámetros</h2>
+    <p>Mucha gente elige dinámico solo para saber cuántas personas escanean su código. Hay una alternativa que no requiere pagar ni depender de un tercero: añadir parámetros de seguimiento al enlace de un código estático. Por ejemplo, si tu página es ejemplo.com/menu, el código puede apuntar a ejemplo.com/menu?utm_source=qr&amp;utm_medium=mesa. Cualquier herramienta de analítica que ya uses en tu web, como Google Analytics, registra esa visita con su origen.</p>
+    <p>La limitación es que los parámetros alargan el enlace y el código se vuelve más denso. Usa nombres cortos y, si tienes varios códigos, distingue cada uno con un valor distinto: mesa1, mesa2, cartel, tarjeta. Así sabrás cuál funciona mejor sin ninguna suscripción.</p>
+    <h2>Cómo decidir en tres preguntas</h2>
+    <p>Si dudas, responde estas tres preguntas en orden. La primera es si el código va a imprimirse en un soporte que no puedes cambiar con facilidad, como una placa, un vinilo, un llavero o un cartel de gran formato. Si es así, inclínate por el estático, porque un fallo del servicio te obligaría a reponer el soporte entero.</p>
+    <p>La segunda es si el destino puede cambiar alguna vez. Si el enlace de tu carta, de tu portafolio o de tu perfil puede moverse, la solución más barata no es el dinámico sino un enlace propio, en un dominio tuyo, que redirijas tú mismo cuando haga falta. Así mantienes el código estático y conservas la libertad de cambiar el destino.</p>
+    <p>La tercera es si de verdad necesitas el número de escaneos o te basta con saber cuántas visitas llegan. Para lo segundo, los parámetros de seguimiento bastan. Para lo primero, si el dato justifica el coste, un dinámico de un proveedor serio puede compensar, siempre que lo pagues mientras el código siga en circulación.</p>
+    <h2>Qué hace este generador</h2>
+    <p>El generador crea códigos estáticos. El contenido se codifica en tu navegador y queda dentro del dibujo, sin pasar por ningún servidor ni enlace intermedio. Eso significa que los códigos que descargues seguirán funcionando mientras exista el destino que apuntaste, sin depender de nosotros ni de ninguna suscripción.</p>
+    </article>
+    <section class="faq" aria-labelledby="preguntas">
+      <h2 id="preguntas">Preguntas frecuentes</h2>
+      <details><summary>¿Un QR estático puede dejar de funcionar?</summary><p>El código en sí no. Dejará de ser útil solo si desaparece el destino al que apunta, por ejemplo una página que se elimina o un dominio que caduca. Por eso conviene apuntar a un dominio que controles.</p></details>
+      <details><summary>¿Puedo cambiar el destino de un código estático?</summary><p>No. El destino está dentro del dibujo. Si necesitas cambiarlo, tendrás que generar y reimprimir un código nuevo. Una forma de evitarlo es apuntar a una página tuya que luego puedas redirigir donde quieras.</p></details>
+      <details><summary>¿Cómo puedo saber cuántas personas escanean un QR estático?</summary><p>Añadiendo parámetros de seguimiento al enlace y mirando las visitas en tu herramienta de analítica. No cuenta los escaneos en sí, pero sí las visitas que llegan desde cada código.</p></details>
+      <details><summary>¿Los QR dinámicos son más seguros?</summary><p>No necesariamente. Añaden un intermediario que ve cada escaneo y que podría redirigir el código a un destino distinto del que tú elegiste. La seguridad depende del proveedor.</p></details>
+      <details><summary>¿Un QR dinámico es más fácil de leer?</summary><p>A veces. Como el enlace corto del proveedor es breve, el código resultante tiene menos módulos y escanea mejor en tamaños pequeños. Pero un enlace propio y breve consigue lo mismo.</p></details>
+    </section>
+  <aside class="cta-herramienta" aria-label="Herramienta relacionada, al final de la guía">
+    <p>Crea un código estático que no caduca, con el enlace que quieras y sin intermediarios.</p>
+    <a class="btn btn--principal" href="/">Crear un código QR</a>
+  </aside>
+    <section class="bloque-guias" aria-labelledby="otras">
+      <h2 id="otras">Otras guías</h2>
+    <ul class="lista-guias">
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/codigo-qr-en-3d-para-imprimir/">Código QR en 3D: cómo imprimir un llavero, una placa o un imán que escanee</a>
+        <p>Cómo imprimir un código QR en 3D para que se lea: tamaño mínimo del módulo, dos colores, boquilla y altura de capa, formatos 3MF y STL, y fallos habituales.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/como-saber-si-un-codigo-qr-es-seguro/">Cómo saber si un código QR es seguro: estafas con QR y cómo evitarlas</a>
+        <p>Cómo reconocer un código QR fraudulento: pegatinas falsas, enlaces que imitan a un banco, señales de alerta antes de abrir y cómo revisar el destino sin entrar.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/contraste-color-y-logo-en-un-codigo-qr/">Colores, contraste y logo en un código QR sin que deje de escanear</a>
+        <p>Cómo personalizar un código QR con colores de marca y un logo: pares de color seguros, relación de contraste, tamaño máximo del logo y nivel de corrección de errores.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/imprimir-codigo-qr-en-distintos-materiales/">Cómo imprimir un código QR en papel, vinilo, tela, vidrio y otros materiales</a>
+        <p>Consejos para que un código QR escanee al imprimirlo en papel, vinilo, tela, vidrio, metal y madera: acabado, contraste, tamaño y qué evitar en cada material.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/por-que-mi-codigo-qr-no-escanea/">Por qué tu código QR no escanea: diagnóstico paso a paso</a>
+        <p>Si tu QR no se lee, casi siempre es una de nueve causas: poco contraste, falta de margen, demasiados datos, tamaño, brillos, imagen borrosa, logo grande, superficie curva o contenido mal escrito.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/tamano-y-distancia-de-lectura-qr/">Tamaño de un código QR según la distancia: tabla y cálculo</a>
+        <p>Calcula el tamaño de un código QR impreso según la distancia desde la que se escanea: la regla de una décima parte, tamaños para tarjetas, mesas, carteles y vallas, y cómo influye el contenido.</p>
+      </li>
+    </ul>
+    </section>
+    <div class="ad-slot ad-slot--bottom" data-slot="bottom"></div>
+  </div>
+</main>
+<footer class="pie"><div class="contenedor">
+  <div class="pie__enlaces">
+    <a href="/mis-qr/">Mis códigos</a>
+    <a href="/legal/aviso-legal/">Aviso legal</a>
+    <a href="/legal/privacidad/">Política de privacidad</a>
+    <a href="/legal/cookies/">Política de cookies</a>
+  </div>
+  <p>Todos los códigos se generan en tu navegador. Nada de lo que escribes se envía a ningún servidor.</p>
+  <p>&copy; 2026 <span data-marca>microtools</span></p>
+</div></footer>
+<script type="module">
+  import { iniciarPublicidad } from '/js/ads.js';
+  import { aplicarMarca } from '/js/config.js';
+  import { iniciarPistas } from '/js/pistas.js';
+  aplicarMarca();
+  iniciarPistas();
+  iniciarPublicidad();
+</script>
+</body>
+</html>

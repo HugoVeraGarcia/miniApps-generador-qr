@@ -1,0 +1,153 @@
+{
+  "slug": "codigo-qr-en-3d-para-imprimir",
+  "titulo": "Código QR en 3D: cómo imprimir un llavero, una placa o un imán que escanee",
+  "metaTitulo": "Código QR en 3D: guía para imprimir llaveros, placas e imanes",
+  "metaDescripcion": "Cómo imprimir un código QR en 3D para que se lea: tamaño mínimo del módulo, dos colores, boquilla y altura de capa, formatos 3MF y STL, y fallos habituales.",
+  "h1": "Código QR en 3D: cómo imprimir un llavero, una placa o un imán que escanee",
+  "revisado": "2026-11-13",
+  "entrada": [
+    "Un código QR impreso en 3D es un objeto: se sostiene, se cuelga de una llave, se pega en la nevera o se pone en una mesa. Pero sigue siendo un código QR, y su lectura depende de lo mismo que en papel: contraste, margen y un tamaño de módulo que la cámara pueda distinguir. La diferencia es que aquí el límite no lo pone la impresora de tinta sino la boquilla de la impresora 3D.",
+    "Esta guía explica cómo pasar de un enlace a un objeto que escanea a la primera: qué tamaño mínimo tiene que tener cada cuadro, cómo conseguir contraste con dos colores de filamento, cómo orientar la pieza y qué fallos son típicos. Sirve para cualquier impresora de filamento y para los formatos que exporta el generador: 3MF a dos colores, STL y OpenSCAD paramétrico."
+  ],
+  "secciones": [
+    {
+      "h2": "Qué hace distinto a un QR en 3D",
+      "parrafos": [
+        "En un papel, el contraste lo da la tinta: negro sobre blanco. En una pieza impresa, el contraste puede venir de dos fuentes distintas. La primera es el color: módulos de un filamento oscuro sobre una base de uno claro, o al revés si el lector lo admite. La segunda es el relieve: módulos que sobresalen y proyectan sombra.",
+        "Conviene decidirlo desde el principio porque no son equivalentes. El relieve funciona con un único color, pero depende de la luz: bajo una luz cenital y fuerte las sombras desaparecen y el código se aplana. El color no depende de la luz, y por eso un QR a dos colores es mucho más fiable que uno de un solo color con relieve. Si tu impresora admite cambio de filamento, hazlo a dos colores."
+      ]
+    },
+    {
+      "h2": "El límite físico: el tamaño del módulo",
+      "parrafos": [
+        "Cada cuadro del código se llama módulo. En una impresora con boquilla de 0,4 mm, un módulo estrecho no se imprime con nitidez: las esquinas se redondean y dos módulos vecinos del mismo color se funden. Una referencia prudente es que cada módulo mida al menos 1 mm de lado, y mejor entre 1,2 y 1,5 mm si quieres un resultado limpio sin ajustar la impresora.",
+        "El tamaño del módulo se calcula dividiendo el lado del código entre el número de módulos. Cuanto más contenido lleva el código, más módulos tiene, y a igual tamaño de pieza cada uno se hace más pequeño. La tabla siguiente muestra el módulo resultante, en milímetros, para tres lados de código y tres versiones habituales. Los lados son del código sin contar el margen."
+      ],
+      "tabla": {
+        "titulo": "Tamaño de cada módulo en milímetros según el lado del código y su versión",
+        "cabecera": [
+          "Lado del código",
+          "Versión 2 (25 módulos)",
+          "Versión 3 (29 módulos)",
+          "Versión 4 (33 módulos)"
+        ],
+        "filas": [
+          [
+            "30 mm",
+            "1,20",
+            "1,03",
+            "0,91"
+          ],
+          [
+            "40 mm",
+            "1,60",
+            "1,38",
+            "1,21"
+          ],
+          [
+            "50 mm",
+            "2,00",
+            "1,72",
+            "1,52"
+          ]
+        ]
+      },
+      "despues": [
+        "Leyendo la tabla: un llavero con un código de 30 mm de lado solo es cómodo si el enlace es muy corto (versión 2). Para un enlace algo más largo, versión 4, necesitas pasar a 40 mm para tener módulos de 1,2 mm. Si no cabe, acorta el contenido en lugar de reducir el módulo."
+      ]
+    },
+    {
+      "h2": "Acortar el contenido es la mejor mejora",
+      "parrafos": [
+        "El truco más eficaz para un QR en 3D no está en la impresora sino en el contenido. Un enlace de 25 caracteres con nivel de corrección M cabe en la versión 2, con 25 módulos por lado. Un enlace de 60 caracteres necesita la versión 4, con 33. Es una diferencia del 30 % en el número de módulos por lado, lo que se traduce directamente en módulos más grandes a igual tamaño de pieza.",
+        "Usa un dominio corto, quita los parámetros de seguimiento y evita los prefijos innecesarios. Para un llavero que va a abrir tu página, tu perfil o tu menú, rara vez hace falta más que una dirección breve."
+      ]
+    },
+    {
+      "h2": "Dos colores: cómo se consigue el contraste",
+      "parrafos": [
+        "El formato 3MF a dos colores define la pieza con dos materiales ya separados: la base y los módulos. Se puede imprimir con una impresora multicolor o con una de un solo extrusor haciendo una pausa de cambio de filamento a una altura de capa determinada. En ese segundo caso, la pieza sube en un color hasta la altura de la base y a partir de ahí continúa con el otro color.",
+        "Los pares que mejor funcionan son los de contraste alto: negro sobre blanco, azul marino sobre amarillo claro, verde oscuro sobre crema. Evita los pares de luminosidad parecida, como rojo sobre naranja o azul sobre verde, que en una foto en blanco y negro se vuelven un solo gris. Y descarta los filamentos brillantes, metálicos o con purpurina para la cara del código: reflejan la luz y borran módulos igual que un papel satinado."
+      ],
+      "lista": [
+        "Elige un filamento mate para la cara del QR, sobre todo en la tinta oscura.",
+        "Haz la capa de los módulos con una altura total de 0,6 a 1,2 mm: suficiente para dar color sólido, sin gastar filamento de más.",
+        "Si tu impresora lo permite, imprime con una altura de capa de 0,12 a 0,2 mm; las capas más finas mejoran las esquinas de los módulos."
+      ]
+    },
+    {
+      "h2": "Qué objeto elegir y para qué",
+      "parrafos": [
+        "El generador permite exportar el código como varios objetos, y cada uno tiene su razón de ser:"
+      ],
+      "lista": [
+        "Llavero: pequeño, con una pestaña con agujero para la anilla. Es el más exigente con el tamaño del módulo, así que usa un enlace corto.",
+        "Imán de nevera: ya trae el hueco del imán vaciado por detrás, de modo que pegas el imán dentro y la cara del código queda lisa.",
+        "Placa de mesa: lleva un soporte trasero inclinado, pensada para un mostrador o una mesa. La placa de pared, en cambio, se atornilla o se cuelga y admite tamaños grandes, que son la opción más segura para códigos con más contenido.",
+        "Tarjeta de visita: del tamaño estándar, 85 × 54 mm, rígida y útil para llevar en la cartera.",
+        "Posavasos: para una mesa de bar o cafetería. Imprímelo plano y con acabado mate; un posavasos de cara brillante se lee mal bajo las lámparas del local.",
+        "Cubo: de 40 mm, con el código en una de sus caras. Es más pieza de escritorio que cartel, y el código ocupa solo una parte del lado."
+      ]
+    },
+    {
+      "h2": "Orientación y ajustes de impresión",
+      "parrafos": [
+        "Imprime la pieza con la cara del código hacia arriba y apoyada en la cama, de modo que los módulos queden en las últimas capas. Así el código es la superficie más limpia y las capas de soporte quedan por debajo.",
+        "Reduce un poco la velocidad en las capas del código, porque a velocidad alta las esquinas se redondean. Un flujo bien calibrado importa más aquí que en cualquier otra pieza: si el filamento se sobreextruye, los módulos negros engordan hacia los blancos y el contraste se pierde. Haz una primera prueba pequeña antes de imprimir el objeto final."
+      ]
+    },
+    {
+      "h2": "Comprueba el código antes de gastar filamento",
+      "parrafos": [
+        "Antes de exportar el modelo, el generador comprueba que el código que va a imprimirse se lee. Es un paso que merece la pena respetar: un código que falla en pantalla fallará en la pieza, y descubrirlo después de seis horas de impresión sale caro.",
+        "Después de imprimir, repite la comprobación con el objeto real y no con la captura: escanéalo con dos teléfonos, a la distancia a la que se usará y bajo la luz del lugar donde va a colgar. Un QR de 3D puede leerse bien bajo una luz difusa y mal bajo un foco directo, y conviene saberlo antes de regalarlo o venderlo."
+      ]
+    },
+    {
+      "h2": "Errores frecuentes",
+      "parrafos": [
+        "Los problemas más comunes y su solución:"
+      ],
+      "lista": [
+        "Módulos que se unen: el flujo es excesivo o el módulo es demasiado pequeño. Baja el flujo o agranda el código.",
+        "Código que se lee solo desde cierto ángulo: hay brillo en la superficie. Cambia a filamento mate o ligeramente lija la cara con papel fino.",
+        "Contraste débil: los dos colores son demasiado parecidos o el filamento oscuro es translúcido. Usa un negro opaco.",
+        "Bordes del código recortados: se ha perdido el margen. Si el código ocupa toda la placa, no queda zona de silencio; deja un borde libre de al menos cuatro módulos.",
+        "Código que no se detecta de cerca: el objeto es demasiado pequeño y el usuario lo acerca demasiado. Pruébalo a la distancia real de uso."
+      ]
+    },
+    {
+      "h2": "Formatos: 3MF, STL y OpenSCAD",
+      "parrafos": [
+        "El 3MF a dos colores es el formato más cómodo si tu programa de laminado lo admite, porque conserva la separación entre la base y los módulos y te ahorra asignar colores a mano. El STL es el formato universal: define una sola geometría sin colores, así que tendrás que separar las capas a mano o imprimir a un solo color con relieve. El archivo de OpenSCAD paramétrico es para quien quiere modificar la pieza: cambiar el grosor, el tamaño o el agujero del llavero sin rediseñarla."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "¿Se puede imprimir un QR en 3D con un solo color?",
+      "Se puede, con los módulos en relieve, pero es menos fiable: depende de que la luz proyecte sombras. Funciona mejor con un filamento mate y una luz lateral. Para un resultado que se lea siempre, usa dos colores."
+    ],
+    [
+      "¿Qué tamaño mínimo debe tener un QR impreso en 3D?",
+      "Depende del contenido. Una regla prudente es que cada módulo mida al menos 1 mm con boquilla de 0,4 mm. Con un enlace corto, un código de 30 a 40 mm de lado suele bastar."
+    ],
+    [
+      "¿Qué boquilla conviene usar?",
+      "La de 0,4 mm es suficiente si el módulo mide 1,2 mm o más. Con una boquilla de 0,25 o 0,3 mm puedes bajar a módulos algo más pequeños, a costa de más tiempo de impresión."
+    ],
+    [
+      "¿Puedo vender los QR que imprima?",
+      "Sí. Los códigos y modelos que genera la herramienta pertenecen a quien los crea y se pueden usar con fines comerciales, sin atribución."
+    ],
+    [
+      "¿Por qué mi QR de 3D se lee en el ordenador pero no impreso?",
+      "En pantalla el código es perfecto, mientras que en la pieza influyen el flujo, el brillo y el contraste real de los filamentos. Repite la comprobación sobre el objeto físico y revisa las causas de la lista de errores."
+    ]
+  ],
+  "herramienta": {
+    "texto": "Crea tu código, elige llavero, placa, imán o tarjeta y descarga el modelo en 3MF a dos colores, STL u OpenSCAD.",
+    "url": "/qr-3d/llavero/",
+    "boton": "Crear un QR en 3D"
+  }
+}

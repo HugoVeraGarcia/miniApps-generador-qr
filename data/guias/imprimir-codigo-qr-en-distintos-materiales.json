@@ -1,0 +1,86 @@
+{
+  "slug": "imprimir-codigo-qr-en-distintos-materiales",
+  "titulo": "Cómo imprimir un código QR en papel, vinilo, tela, vidrio y otros materiales",
+  "metaTitulo": "Imprimir un código QR en papel, vinilo, tela, vidrio y metal",
+  "metaDescripcion": "Consejos para que un código QR escanee al imprimirlo en papel, vinilo, tela, vidrio, metal y madera: acabado, contraste, tamaño y qué evitar en cada material.",
+  "h1": "Cómo imprimir un código QR en papel, vinilo, tela, vidrio y otros materiales",
+  "revisado": "2026-11-13",
+  "entrada": [
+    "Un código QR perfecto en pantalla puede fallar en el material equivocado. La superficie decide si la luz se refleja, si los bordes de los módulos se mantienen nítidos y si el código aguanta el uso. Un acabado brillante, una tela que se arruga o un metal pulido pueden anular un diseño correcto.",
+    "Esta guía repasa los materiales más comunes, qué esperar de cada uno y qué ajustes hacer para que el código se lea después de impreso, grabado o bordado."
+  ],
+  "secciones": [
+    {
+      "h2": "Principios que valen para cualquier material",
+      "parrafos": [
+        "Antes de entrar en materiales, hay cuatro principios comunes. El contraste debe ser alto y estable: módulos oscuros sobre fondo claro. El margen blanco, de cuatro módulos, no se negocia. El acabado debe ser mate siempre que sea posible. Y el tamaño tiene que corresponder a la distancia de lectura, que en cada soporte es distinta.",
+        "Un buen hábito es descargar el código en SVG, que es vectorial, y entregarlo así al impresor. El SVG se escala a cualquier tamaño y se graba, se corta o se borda sin pérdida. El PNG sirve para impresión plana, siempre que tenga resolución suficiente para el tamaño final."
+      ]
+    },
+    {
+      "h2": "Papel y cartulina",
+      "parrafos": [
+        "Es el soporte más sencillo y el más tolerante. Un papel mate de 90 a 150 gramos da un contraste excelente y no refleja. El papel couché brillante es el que más problemas da: bajo luces de techo o con el flash, el brillo cubre parte del código.",
+        "En cartulina o papel con textura visible, la trama se mezcla con los módulos y reduce el contraste. Si tu tarjeta de presentación tiene un acabado texturizado, deja el recuadro del código liso o aumenta su tamaño. Evita los papeles de color: un fondo crema funciona, uno verde o rosa intenso reduce el contraste."
+      ]
+    },
+    {
+      "h2": "Vinilo y pegatinas",
+      "parrafos": [
+        "Los vinilos de corte, como los de rotular una vitrina, son una buena opción si usas dos colores muy contrastados. Para códigos pequeños el corte es delicado, porque los módulos individuales deben quedar unidos al soporte. Pide siempre una prueba y no uses tamaños menores de 5 cm con corte.",
+        "En vinilo impreso, elige acabado mate o laminado mate. Un laminado brillante es práctico contra el desgaste, pero reproduce el problema del papel satinado. Si el vinilo va en exterior, comprueba que la tinta tenga protección frente a la luz solar: el color oscuro se decolora hacia gris con el tiempo, y un gris pierde contraste."
+      ]
+    },
+    {
+      "h2": "Vidrio, acrílico y plástico transparente",
+      "parrafos": [
+        "Es el entorno más complicado por los reflejos. En una vitrina, el código compite con lo que se refleja en el cristal, que cambia a lo largo del día. La solución más fiable es colocar el código por dentro del cristal, impreso sobre un fondo opaco y claro, y no sobre el propio vidrio.",
+        "Si debes aplicar el código directamente sobre un vidrio, usa un vinilo con fondo blanco detrás de los módulos, de manera que la luz que pasa a través no altere la lectura. Un código oscuro sobre cristal transparente se lee mal porque el fondo cambia según lo que haya detrás."
+      ]
+    },
+    {
+      "h2": "Tela, camisetas y bordado",
+      "parrafos": [
+        "La tela es un soporte exigente. Se arruga, se estira y su trama rompe los bordes de los módulos. Para estampar un código en una camiseta, lo más fiable es el vinilo termoadhesivo o la serigrafía, con un código grande, de 8 cm o más, y con un contenido corto. Evita el estampado sobre tejidos muy texturizados.",
+        "El bordado es todavía más limitado: el hilo no consigue módulos pequeños y limpios. Si vas a bordar un código, usa un enlace muy corto, un tamaño grande y un nivel de corrección alto, y haz una prueba antes del pedido. En muchas ocasiones es mejor estampar el código sobre una etiqueta y coserla a la prenda."
+      ]
+    },
+    {
+      "h2": "Metal, madera y grabado láser",
+      "parrafos": [
+        "El grabado láser sobre madera clara, cuero o metal anodizado permite códigos duraderos. La clave es el contraste entre la parte grabada y la superficie: una madera clara con grabado oscuro funciona bien, mientras que una madera oscura apenas diferencia. En metal pulido, el brillo se vuelve un problema, y conviene un acabado cepillado o mate.",
+        "Para el grabado, decide qué es módulo y qué es fondo. La mayoría de los lectores esperan módulos oscuros sobre fondo claro, de modo que graba los módulos, no el fondo, salvo que hayas comprobado que el código invertido funciona. Un archivo SVG con el código es el formato ideal para el láser."
+      ]
+    },
+    {
+      "h2": "Impresión 3D y relieve",
+      "parrafos": [
+        "En un objeto impreso en 3D el contraste puede venir del color o del relieve. Lo más fiable es usar dos colores de filamento mate y un tamaño de módulo de al menos 1 mm. Si te interesa este soporte, tienes una guía completa sobre cómo imprimir un código QR en 3D para llaveros, placas e imanes, con las tablas de tamaño de módulo."
+      ]
+    },
+    {
+      "h2": "Pantallas y proyecciones",
+      "parrafos": [
+        "Un código en una pantalla de televisión o en una proyección sufre otro problema: el moaré, un patrón de interferencia entre la rejilla de píxeles de la pantalla y la cámara. Si un código parpadea o muestra bandas al verlo por la cámara, cambia el tamaño o la posición, o muestra el código estático durante unos segundos sin animaciones. Asegúrate de que el fondo sea claro y uniforme, y de que el brillo de la pantalla no sea excesivo."
+      ]
+    },
+    {
+      "h2": "Una prueba para cada material",
+      "parrafos": [
+        "Sea cual sea el material, la prueba es la misma. Haz una unidad real, con el mismo proceso y el mismo acabado que tendrá el pedido final, y escanéala en el lugar donde se va a usar, a la distancia de uso y con dos teléfonos distintos. Solo así detectas los problemas específicos del material, como un brillo que aparece solo con una luz concreta."
+      ]
+    }
+  ],
+  "faq": [
+    ["¿Puedo imprimir un QR en una camiseta?", "Sí. Usa vinilo termoadhesivo o serigrafía, un código de 8 cm o más y un contenido corto. Evita las telas muy texturizadas y haz una prueba antes de encargar varias unidades."],
+    ["¿Qué papel es mejor para un QR?", "Un papel mate, blanco o crema, de gramaje medio. Es el que da más contraste y menos reflejos. El papel brillante es el que más problemas causa."],
+    ["¿Se puede poner un QR en una ventana?", "Sí, pero con cuidado. Lo mejor es un vinilo con fondo blanco detrás de los módulos, para que lo que haya al otro lado del cristal no altere la lectura."],
+    ["¿Qué formato de archivo debo dar al impresor?", "SVG o PDF vectorial. Si solo admite imagen, un PNG con 300 puntos por pulgada al tamaño final. Nunca una captura de pantalla."],
+    ["¿Se puede grabar un QR con láser?", "Sí, sobre madera clara, cuero, acrílico o metal anodizado. Graba los módulos oscuros sobre fondo claro, con un buen contraste, y prueba el resultado antes de grabar en serie."]
+  ],
+  "herramienta": {
+    "texto": "Descarga tu código en SVG para impresión, grabado o corte, o en PNG de alta resolución para impresión plana.",
+    "url": "/",
+    "boton": "Abrir el generador"
+  }
+}

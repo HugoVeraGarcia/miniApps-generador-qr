@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamaño de un código QR según la distancia de lectura (con tabla) | microtools</title>
+<meta name="description" content="Calcula el tamaño de un código QR impreso según la distancia desde la que se escanea: la regla de una décima parte, tamaños para tarjetas, mesas, carteles y vallas, y cómo influye el contenido.">
+<link rel="canonical" href="https://microtools.lat/guias/tamano-y-distancia-de-lectura-qr/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tamaño de un código QR según la distancia de lectura (con tabla) | microtools">
+<meta property="og:description" content="Calcula el tamaño de un código QR impreso según la distancia desde la que se escanea: la regla de una décima parte, tamaños para tarjetas, mesas, carteles y vallas, y cómo influye el contenido.">
+<meta property="og:url" content="https://microtools.lat/guias/tamano-y-distancia-de-lectura-qr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="/css/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tamaño de un código QR según la distancia de lectura","description":"Calcula el tamaño de un código QR impreso según la distancia desde la que se escanea: la regla de una décima parte, tamaños para tarjetas, mesas, carteles y vallas, y cómo influye el contenido.","inLanguage":"es","dateModified":"2026-11-13","mainEntityOfPage":"https://microtools.lat/guias/tamano-y-distancia-de-lectura-qr/","author":{"@type":"Organization","name":"microtools","url":"https://microtools.lat/"},"publisher":{"@type":"Organization","name":"microtools","url":"https://microtools.lat/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuál es el tamaño mínimo de un código QR impreso?","acceptedAnswer":{"@type":"Answer","text":"Como orientación, unos 2 × 2 cm para un código sencillo escaneado en la mano, con buen contraste y una impresión nítida. Si el contenido es largo, necesitará más."}},{"@type":"Question","name":"¿Un código QR más grande se lee mejor siempre?","acceptedAnswer":{"@type":"Answer","text":"No siempre. A muy poca distancia, un código demasiado grande no cabe en el encuadre de la cámara y el usuario tiene que alejarse. El tamaño correcto es el que corresponde a la distancia de uso."}},{"@type":"Question","name":"¿Cuánto debe medir un QR en una tarjeta de presentación?","acceptedAnswer":{"@type":"Answer","text":"Entre 2 y 3 cm de lado, con un margen libre alrededor. Si la tarjeta lleva una tarjeta de contacto completa en el código, sube a 3 cm o más, o reduce los datos."}},{"@type":"Question","name":"¿Qué resolución necesita la imagen para imprimir?","acceptedAnswer":{"@type":"Answer","text":"La que corresponda a 300 puntos por pulgada al tamaño final. Un código de 5 cm necesita unos 600 píxeles de lado. Lo ideal es descargarlo en SVG, que no pierde calidad al escalar."}},{"@type":"Question","name":"¿Se puede imprimir un QR muy pequeño en una etiqueta?","acceptedAnswer":{"@type":"Answer","text":"Sí, si el contenido es breve y la impresión es nítida. En etiquetas de 1,5 cm o menos conviene un enlace muy corto, un contraste máximo y una impresora de buena resolución."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://microtools.lat/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://microtools.lat/guias/"},{"@type":"ListItem","position":3,"name":"Tamaño de un código QR según la distancia: tabla y cálculo"}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4794558545797945">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4794558545797945" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="cabecera"><div class="contenedor cabecera__fila">
+  <div class="logo">
+    <a class="logo__marca" href="/" data-pista="Volver a la portada del generador de códigos QR."><span data-marca>microtools</span></a>
+    <span class="logo__sep" aria-hidden="true">/</span>
+    <a class="logo__app" href="/" data-pista="Volver a la portada del generador de códigos QR.">QR</a>
+  </div>
+  <nav class="nav" aria-label="Principal">
+    <a href="/" data-pista="El generador completo: once tipos de contenido, estilos, logo y marco, y la descarga en 3D.">Generador</a>
+    <a href="/qr-whatsapp/" data-pista="Un código que abre un chat contigo con el mensaje ya escrito. La persona solo pulsa enviar.">WhatsApp</a>
+    <a href="/qr-wifi/" data-pista="El código de tu red: quien lo escanea se conecta sin teclear la contraseña.">WiFi</a>
+    <a href="/qr-3d/llavero/" data-pista="Tu código como pieza imprimible en 3D: llavero, imán, placa o tarjeta, en 3MF a dos colores.">3D</a>
+    <a href="/leer-qr/" data-pista="Descifra un código con la cámara o desde una imagen, y te avisa si el enlace tiene pinta de fraude.">Leer un QR</a>
+    <a href="/guias/" data-pista="Guías prácticas: tamaño, contraste, impresión en 3D, seguridad y cómo medir las visitas de un QR.">Guías</a>
+    <a href="/qr-por-lotes/" data-pista="Un CSV entra y un ZIP sale, hasta 500 códigos de una vez. Para numerar mesas o locales.">Por lotes</a>
+  </nav>
+</div></header>
+<main>
+  <div class="contenedor estrecho">
+    <nav class="migas" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/guias/">Guías</a></li><li aria-current="page">Tamaño de un código QR según la distancia: tabla y cálculo</li></ol></nav>
+    <div class="entrada">
+      <h1>Tamaño de un código QR según la distancia de lectura</h1>
+      <p>La pregunta que más se repite al imprimir un código QR es cuánto tiene que medir. No hay una cifra única, porque depende de dos cosas: a qué distancia lo va a escanear la gente y cuánto contenido lleva dentro. Con las dos respuestas, el cálculo es sencillo y se hace en un minuto.</p>
+      <p>En esta guía tienes la regla que usan los diseñadores, una tabla de tamaños para los casos más comunes y una forma de comprobar el resultado con tu propio teléfono antes de pagar una imprenta.</p>
+      <p class="fecha-guia">Revisado el 13 de noviembre de 2026</p>
+    </div>
+    <div class="ad-slot ad-slot--top" data-slot="top"></div>
+    <article class="articulo">
+    <h2>La regla de una décima parte</h2>
+    <p>La referencia más extendida es que el lado del código mida al menos la décima parte de la distancia de lectura. Si el código se va a escanear desde un metro, debe medir unos 10 cm; desde tres metros, unos 30 cm; desde cinco, unos 50 cm.</p>
+    <p>Es una regla práctica, no una norma. Funciona bien con códigos de densidad media, impresos con buen contraste y escaneados con teléfonos actuales. Cuando el código es muy denso, la distancia es incómoda o la luz es mala, conviene sobrar: usa una octava o una sexta parte en lugar de una décima.</p>
+    <h2>Tabla de tamaños por situación</h2>
+    <p>Estos tamaños parten de la regla anterior y están pensados para un código de densidad media, es decir, con un enlace corto o de longitud moderada. Son el lado del código sin contar el margen blanco:</p>
+    <div class="tabla-envoltura" role="region" aria-label="Tamaño recomendado del lado del código según el soporte y la distancia" tabindex="0">
+      <table class="tabla-guia">
+        <caption>Tamaño recomendado del lado del código según el soporte y la distancia</caption>
+        <thead><tr><th scope="col">Soporte</th><th scope="col">Distancia de lectura</th><th scope="col">Lado mínimo del código</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tarjeta de presentación</th><td>20 a 30 cm</td><td>2 a 3 cm</td></tr>
+          <tr><th scope="row">Etiqueta de producto o envase</th><td>20 a 30 cm</td><td>2 a 3 cm</td></tr>
+          <tr><th scope="row">Carta o mesa de restaurante</th><td>30 a 50 cm</td><td>3 a 5 cm</td></tr>
+          <tr><th scope="row">Folleto o flyer</th><td>30 a 50 cm</td><td>3 a 5 cm</td></tr>
+          <tr><th scope="row">Afiche en una pared</th><td>1 a 2 m</td><td>10 a 20 cm</td></tr>
+          <tr><th scope="row">Escaparate o vitrina</th><td>1,5 a 3 m</td><td>15 a 30 cm</td></tr>
+          <tr><th scope="row">Cartel de local visto desde la vereda</th><td>3 a 5 m</td><td>30 a 50 cm</td></tr>
+          <tr><th scope="row">Valla publicitaria</th><td>10 m o más</td><td>Poco recomendable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Las vallas y carteles de carretera merecen un aviso: un código QR a una distancia de decenas de metros exige un tamaño enorme, y quien conduce no puede detenerse a escanear. Para esos soportes, es mejor una dirección web breve y fácil de recordar que un código.</p>
+    <h2>El contenido también cuenta</h2>
+    <p>La regla de la décima parte supone un código de unos 29 a 33 módulos por lado, que es el que sale con un enlace de longitud normal. Si el código lleva más información, cada módulo se hace más pequeño a igual tamaño total, y el código resulta más difícil de leer a la misma distancia.</p>
+    <p>Una forma de verlo: un código de 33 módulos de lado y 3 cm tiene módulos de unos 0,9 mm. Si el mismo espacio lo ocupa un código de 57 módulos, por ejemplo una tarjeta de contacto completa, cada módulo mide unos 0,5 mm, casi la mitad. Para la misma distancia, ese segundo código necesita aproximadamente el doble de lado. Por eso la tarjeta de contacto en un código QR tiene que ser más grande que un simple enlace, o llevar menos datos.</p>
+    <h2>Cómo calcular el tamaño con tus propios datos</h2>
+    <p>Si quieres afinar, el cálculo tiene tres pasos:</p>
+    <ul>
+      <li>Mide o estima la distancia real desde la que alguien escaneará el código, no la ideal: la mano que sostiene el teléfono suele estar más lejos de lo que parece.</li>
+      <li>Divide la distancia entre 10 para tener el lado mínimo del código. Si el contenido es largo o la luz es mala, divide entre 6 u 8.</li>
+      <li>Suma el margen blanco: cuatro módulos por cada lado. En un código de 33 módulos, el margen añade 8 módulos al ancho total, un 24 % más.</li>
+    </ul>
+    </article>
+  <aside class="cta-herramienta" aria-label="Herramienta relacionada">
+    <p>Genera tu código con un enlace corto y descárgalo en SVG para imprimirlo al tamaño que necesites sin perder nitidez.</p>
+    <a class="btn btn--principal" href="/">Abrir el generador</a>
+  </aside>
+    <div class="ad-slot ad-slot--mid" data-slot="mid"></div>
+    <article class="articulo">
+    <h2>No olvides el margen blanco en el tamaño total</h2>
+    <p>El margen es la franja vacía que rodea al código y que permite al lector saber dónde empieza. Debe tener al menos cuatro módulos de ancho por cada lado. En la práctica, el espacio que debes reservar en tu diseño es mayor que el lado del código: para un código de 3 cm de lado y 33 módulos, el módulo mide unos 0,9 mm y el margen son unos 3,6 mm por cada lado, así que el espacio total ronda los 3,7 cm.</p>
+    <p>Ese margen no tiene que ser blanco puro en todo su ancho, pero sí debe ser de un color liso y claro, sin texto, bordes ni dibujos. Si lo pierdes al maquetar, es la causa más habitual de un código que se escanea mal.</p>
+    <h2>Cuando el espacio no alcanza</h2>
+    <p>A veces el diseño solo deja 2 cm y el contenido es largo. Antes de reducir más, hay tres salidas. Acorta el enlace, porque un enlace más breve genera menos módulos y cada uno puede ser mayor. Baja el nivel de corrección de errores de Q o H a M, siempre que el código no lleve logo y no vaya a sufrir desgaste, para ganar capacidad. Y como último recurso, cambia el soporte por otro más grande o apunta a una dirección web más corta.</p>
+    <h2>Prueba antes de imprimir en cantidad</h2>
+    <p>Imprime una prueba al tamaño real, no una captura de pantalla. Escanéala con dos teléfonos distintos, uno de gama baja y otro con algunos años, a la distancia real de uso y con una luz parecida a la del lugar. Si falla a esa distancia, aumenta el tamaño en un tercio y repite la prueba. Es un ejercicio de cinco minutos que evita reimprimir un cartel de gran formato.</p>
+    </article>
+    <section class="faq" aria-labelledby="preguntas">
+      <h2 id="preguntas">Preguntas frecuentes</h2>
+      <details><summary>¿Cuál es el tamaño mínimo de un código QR impreso?</summary><p>Como orientación, unos 2 × 2 cm para un código sencillo escaneado en la mano, con buen contraste y una impresión nítida. Si el contenido es largo, necesitará más.</p></details>
+      <details><summary>¿Un código QR más grande se lee mejor siempre?</summary><p>No siempre. A muy poca distancia, un código demasiado grande no cabe en el encuadre de la cámara y el usuario tiene que alejarse. El tamaño correcto es el que corresponde a la distancia de uso.</p></details>
+      <details><summary>¿Cuánto debe medir un QR en una tarjeta de presentación?</summary><p>Entre 2 y 3 cm de lado, con un margen libre alrededor. Si la tarjeta lleva una tarjeta de contacto completa en el código, sube a 3 cm o más, o reduce los datos.</p></details>
+      <details><summary>¿Qué resolución necesita la imagen para imprimir?</summary><p>La que corresponda a 300 puntos por pulgada al tamaño final. Un código de 5 cm necesita unos 600 píxeles de lado. Lo ideal es descargarlo en SVG, que no pierde calidad al escalar.</p></details>
+      <details><summary>¿Se puede imprimir un QR muy pequeño en una etiqueta?</summary><p>Sí, si el contenido es breve y la impresión es nítida. En etiquetas de 1,5 cm o menos conviene un enlace muy corto, un contraste máximo y una impresora de buena resolución.</p></details>
+    </section>
+  <aside class="cta-herramienta" aria-label="Herramienta relacionada, al final de la guía">
+    <p>Genera tu código con un enlace corto y descárgalo en SVG para imprimirlo al tamaño que necesites sin perder nitidez.</p>
+    <a class="btn btn--principal" href="/">Abrir el generador</a>
+  </aside>
+    <section class="bloque-guias" aria-labelledby="otras">
+      <h2 id="otras">Otras guías</h2>
+    <ul class="lista-guias">
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/codigo-qr-en-3d-para-imprimir/">Código QR en 3D: cómo imprimir un llavero, una placa o un imán que escanee</a>
+        <p>Cómo imprimir un código QR en 3D para que se lea: tamaño mínimo del módulo, dos colores, boquilla y altura de capa, formatos 3MF y STL, y fallos habituales.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/como-saber-si-un-codigo-qr-es-seguro/">Cómo saber si un código QR es seguro: estafas con QR y cómo evitarlas</a>
+        <p>Cómo reconocer un código QR fraudulento: pegatinas falsas, enlaces que imitan a un banco, señales de alerta antes de abrir y cómo revisar el destino sin entrar.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/contraste-color-y-logo-en-un-codigo-qr/">Colores, contraste y logo en un código QR sin que deje de escanear</a>
+        <p>Cómo personalizar un código QR con colores de marca y un logo: pares de color seguros, relación de contraste, tamaño máximo del logo y nivel de corrección de errores.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/imprimir-codigo-qr-en-distintos-materiales/">Cómo imprimir un código QR en papel, vinilo, tela, vidrio y otros materiales</a>
+        <p>Consejos para que un código QR escanee al imprimirlo en papel, vinilo, tela, vidrio, metal y madera: acabado, contraste, tamaño y qué evitar en cada material.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/por-que-mi-codigo-qr-no-escanea/">Por qué tu código QR no escanea: diagnóstico paso a paso</a>
+        <p>Si tu QR no se lee, casi siempre es una de nueve causas: poco contraste, falta de margen, demasiados datos, tamaño, brillos, imagen borrosa, logo grande, superficie curva o contenido mal escrito.</p>
+      </li>
+      <li class="lista-guias__item">
+        <a class="lista-guias__titulo" href="/guias/qr-estatico-o-dinamico/">QR estático o dinámico: diferencias, costes y cuál te conviene</a>
+        <p>Qué es un QR estático y uno dinámico, qué ocurre si dejas de pagar un servicio, cómo medir visitas sin suscripción y en qué casos conviene cada tipo.</p>
+      </li>
+    </ul>
+    </section>
+    <div class="ad-slot ad-slot--bottom" data-slot="bottom"></div>
+  </div>
+</main>
+<footer class="pie"><div class="contenedor">
+  <div class="pie__enlaces">
+    <a href="/mis-qr/">Mis códigos</a>
+    <a href="/legal/aviso-legal/">Aviso legal</a>
+    <a href="/legal/privacidad/">Política de privacidad</a>
+    <a href="/legal/cookies/">Política de cookies</a>
+  </div>
+  <p>Todos los códigos se generan en tu navegador. Nada de lo que escribes se envía a ningún servidor.</p>
+  <p>&copy; 2026 <span data-marca>microtools</span></p>
+</div></footer>
+<script type="module">
+  import { iniciarPublicidad } from '/js/ads.js';
+  import { aplicarMarca } from '/js/config.js';
+  import { iniciarPistas } from '/js/pistas.js';
+  aplicarMarca();
+  iniciarPistas();
+  iniciarPublicidad();
+</script>
+</body>
+</html>

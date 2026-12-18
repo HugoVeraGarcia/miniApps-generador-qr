@@ -1,0 +1,114 @@
+{
+  "slug": "como-saber-si-un-codigo-qr-es-seguro",
+  "titulo": "Cómo saber si un código QR es seguro: estafas con QR y cómo evitarlas",
+  "metaTitulo": "¿Es seguro escanear un código QR? Cómo detectar estafas",
+  "metaDescripcion": "Cómo reconocer un código QR fraudulento: pegatinas falsas, enlaces que imitan a un banco, señales de alerta antes de abrir y cómo revisar el destino sin entrar.",
+  "h1": "Cómo saber si un código QR es seguro y evitar estafas",
+  "revisado": "2026-11-13",
+  "entrada": [
+    "Un código QR no es peligroso por sí mismo: es solo un dibujo que contiene un texto, normalmente un enlace. El riesgo está en el destino al que te lleva y en que no puedes leerlo a simple vista. Eso lo aprovechan los estafadores, que pegan un código falso encima de uno legítimo o lo envían por correo y mensajería para llevarte a una página que imita a una real.",
+    "A este tipo de engaño se le llama a veces quishing, por analogía con el phishing. La buena noticia es que casi siempre se puede detectar con dos o tres hábitos sencillos, que explicamos aquí tanto si escaneas códigos como si los publicas y quieres que tus clientes confíen en ellos."
+  ],
+  "secciones": [
+    {
+      "h2": "Qué puede hacer un código QR malicioso",
+      "parrafos": [
+        "Un código QR no ejecuta nada por sí mismo: tu teléfono lo lee y te propone una acción, como abrir un enlace, conectarte a una red WiFi o añadir un contacto. Los riesgos reales son tres. Abrir una página falsa que imita a un banco, una tienda o un servicio para que escribas tus datos. Descargar una aplicación o un archivo no deseado. Y conectarte a una red WiFi controlada por otra persona, que puede observar parte de tu tráfico.",
+        "En todos los casos la acción final la confirmas tú, y ahí está tu mejor defensa: mirar el destino antes de aceptar."
+      ]
+    },
+    {
+      "h2": "Las situaciones más habituales de fraude",
+      "parrafos": [
+        "Estas son las que más se repiten:"
+      ],
+      "lista": [
+        "Un código pegado encima del legítimo, por ejemplo en un parquímetro, un cartel de pago o la mesa de un local. La pegatina falsa lleva a una página que cobra por otro medio o roba datos de la tarjeta.",
+        "Un código recibido por correo, mensaje o en un paquete que no esperabas, con un pretexto de urgencia: una multa, un envío retenido, una cuenta bloqueada.",
+        "Un código en un cartel de oferta que promete un premio o un descuento excepcional a cambio de datos personales.",
+        "Un código que pide instalar una aplicación para ver algo que debería abrirse en el navegador.",
+        "Un código en un correo que simula ser de tu banco o de tu empresa y te lleva a iniciar sesión."
+      ]
+    },
+    {
+      "h2": "Antes de abrir: mira el destino",
+      "parrafos": [
+        "Tanto en Android como en iPhone, la cámara muestra el enlace en una notificación antes de abrirlo. Léelo antes de tocar. Si lo ves truncado, mantén pulsada la notificación o abre el lector con la opción de mostrar la dirección completa.",
+        "Lo que debes comprobar es el dominio, es decir, la parte del nombre justo antes de la primera barra. Un banco real termina en su dominio oficial. Un destino como el nombre-del-banco.verificacion-segura.com no pertenece al banco, aunque contenga su nombre: el dominio real es lo último antes de la primera barra, y aquí sería verificacion-segura.com."
+      ]
+    },
+    {
+      "h2": "Señales de que el enlace es sospechoso",
+      "parrafos": [
+        "Con la dirección a la vista, estas señales merecen desconfianza:"
+      ],
+      "lista": [
+        "Un dominio que imita a una marca con letras cambiadas, guiones de más o terminaciones raras, como un .top, un .xyz o un .click en lugar del dominio habitual.",
+        "Una dirección formada por números, como 192.168.1.5 o una IP, en lugar de un nombre.",
+        "Un enlace corto, de los que ocultan el destino, que no esperas ver en ese contexto.",
+        "La ausencia de https en el destino, aunque tener https no garantiza que la página sea legítima.",
+        "Un enlace con muchos caracteres extraños, parámetros larguísimos o una parte que parece intencionadamente confusa."
+      ]
+    },
+    {
+      "h2": "Revisar el código sin abrirlo",
+      "parrafos": [
+        "Si tienes dudas sobre un código, no hace falta abrirlo para saber a dónde va. El lector de este sitio descifra un código con la cámara o desde una imagen y te muestra su contenido tal cual, sin abrir nada. Además lanza avisos automáticos en los casos más habituales: enlaces acortados, direcciones sin cifrar (http), enlaces que apuntan a una IP en lugar de a un nombre, dominios con caracteres codificados y direcciones con usuario y contraseña incrustados.",
+        "Es una ayuda, no una garantía: que no salte ningún aviso no significa que el destino sea fiable, y el lector no puede saber si una página legítima de aspecto normal es en realidad una copia. Funciona igual con un código de WiFi: te enseña el nombre de la red y el tipo de seguridad antes de que te conectes."
+      ]
+    },
+    {
+      "h2": "Qué hacer si escaneaste un código fraudulento",
+      "parrafos": [
+        "Si abriste un enlace y no introdujiste nada, cierra la página y no ocurre nada más. Si escribiste una contraseña, cámbiala de inmediato en el servicio real, y en cualquier otro donde la repitas. Si introdujiste los datos de una tarjeta, avisa a tu banco y bloquea la tarjeta. Si instalaste una aplicación, desinstálala y revisa los permisos que haya podido recibir.",
+        "Y si el código estaba en un lugar público, como un parquímetro o una mesa, avisa al responsable del local para que retire la pegatina falsa."
+      ]
+    },
+    {
+      "h2": "Si publicas códigos QR: cómo inspirar confianza",
+      "parrafos": [
+        "Quien coloca un código en un cartel o en un menú también tiene parte de responsabilidad. Hay medidas simples que reducen el riesgo de que un estafador lo sustituya o de que tus clientes duden:"
+      ],
+      "lista": [
+        "Escribe debajo del código la dirección corta a la que lleva, para que la gente pueda comprobarla o teclearla.",
+        "Imprime el código en un material difícil de tapar con una pegatina, como una placa grabada o una pieza impresa en 3D.",
+        "Revisa de vez en cuando tus carteles públicos para comprobar que nadie ha pegado otro código encima.",
+        "Usa un código estático con un dominio tuyo: no dependes de un servicio intermedio que podría ser comprometido.",
+        "Evita los acortadores de enlaces poco conocidos en códigos que van a quedar impresos."
+      ]
+    },
+    {
+      "h2": "Un hábito que lo resume todo",
+      "parrafos": [
+        "Trata un código QR como tratarías un enlace que llega por mensaje de un desconocido. Si llega sin que lo esperes, con prisa y pidiendo datos, desconfía. Si lo escaneas en un lugar físico, mira bien que no haya otro código pegado encima. Y siempre, antes de tocar, lee la dirección."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "¿Puede un código QR infectar mi teléfono solo con escanearlo?",
+      "No por el escaneo en sí: la cámara solo lee un texto. El riesgo aparece cuando abres el enlace o instalas lo que te propone. Mantén el sistema y el navegador actualizados."
+    ],
+    [
+      "¿Cómo sé si un QR de pago es legítimo?",
+      "Comprueba que el nombre del comercio o del servicio que aparece al abrirlo coincide con el esperado, y que no hay otro código pegado encima del original. Ante la duda, paga por otro medio."
+    ],
+    [
+      "¿Son seguros los códigos QR de WiFi?",
+      "Lo son si la red es de quien dice serlo. Cualquier persona podría haber cambiado el código de un local por el de su propia red. Confirma el nombre de la red antes de conectarte y evita operaciones sensibles en redes públicas."
+    ],
+    [
+      "¿Un candado en el navegador significa que la página es segura?",
+      "Solo significa que la conexión está cifrada. Una página fraudulenta también puede tenerlo. Lo que importa es el dominio, no el candado."
+    ],
+    [
+      "¿Mi código QR puede ser falsificado?",
+      "El código en sí es público y cualquiera puede copiarlo, pero no puede cambiar a dónde lleva el tuyo. El riesgo es que alguien pegue otro encima, por eso conviene revisar los carteles públicos."
+    ]
+  ],
+  "herramienta": {
+    "texto": "Descifra un código con la cámara o desde una imagen y comprueba su destino antes de abrirlo.",
+    "url": "/leer-qr/",
+    "boton": "Abrir el lector de QR"
+  }
+}
