@@ -805,6 +805,14 @@ function netlifyToml() {
   publish = "."
   command = "node build/generar.mjs"
 
+# El sitio vivió antes en qr.microtools.lat. Ese host sigue asignado como alias,
+# así que se redirige a la raíz para no tener el mismo contenido en dos sitios.
+[[redirects]]
+  from = "https://qr.microtools.lat/*"
+  to = "https://microtools.lat/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
